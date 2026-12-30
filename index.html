@@ -59,12 +59,11 @@ footer{flex-wrap:wrap}footer button,dialog button{min-height:44px}#paper{scroll-
 <p>四十年，二十次选择。故事结束时，回看你为谁争取了什么。</p>
 <label>你的年龄段<select id="band"><option>不透露</option><option>未满18岁</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55–64</option><option>65岁以上</option></select></label>
 <label>你的性别<select id="gender"><option>不透露</option><option>女</option><option>男</option><option>其他</option></select></label>
-<p>两项均可跳过，不影响角色命运。可自愿参与研究。</p>
-<button class="go" onclick="enterGame()">直接体验</button><button onclick="beginStudy()">了解并参与研究</button><br>
+<button class="go" onclick="enterGame()">开启你的仕途　→</button><br>
 <button onclick="policy()">隐私说明</button></section></div>
 <header><svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="#a44423" stroke-width="2" stroke-linecap="round"><path d="M3 15Q16 16 22 4Q28 16 41 15L37 19H7ZM10 20V30M34 20V30M3 29Q22 34 41 29L38 34H6ZM10 35V41M34 35V41M17 20V30M27 20V30"/></svg><h1>仕途</h1><small>一街起步 · 一生抉择</small><button class="push" onclick="school()">入门课</button><button onclick="journal()">履历</button><button onclick="again()">重开</button></header>
 <main><aside><div class="city"><svg viewBox="0 0 600 218" id="scene"></svg><div class="date" id="date"></div><small id="place"></small></div><div id="board" class="dashboard"></div></aside><article id="paper" class="paper"></article></main>
-<footer><button onclick="privacy()" id="privacy">研究记录：关闭</button><button onclick="policy()">隐私协议</button><span id="sponsor"></span>虚构人物与事件　·　制度知识见入门课　·　无存档，关闭或刷新即结束本局</footer>
+<footer><button onclick="privacy()" id="privacy">隐私设置</button><button onclick="policy()">隐私说明</button><span id="sponsor"></span>虚构人物与事件　·　制度知识见入门课　·　无存档，关闭或刷新即结束本局</footer>
 <dialog id="dialog"><div class="row"><h2 id="title"></h2><button onclick="$('dialog').close()">关闭 ×</button></div><div id="body"></div></dialog>
 <noscript>请启用 JavaScript 后重新打开游戏。</noscript><script>(function() {
   var d = document.getElementById("dialog");
@@ -407,41 +406,29 @@ function syncEvents(){
 }
 if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("online",syncEvents);
 let ipConsent=false;let token = "", cfg = {}, chain = Promise.resolve();
-async function initWeb() {
-  try {
-    cfg={contact:"仕途游戏研究团队 · 撤回方式见下方"};
-    if (cfg.contact) {
-      let n = document.createElement("button");
-      n.className = "tiny";
-      n.textContent = "自愿参与决策研究";
-      n.onclick = privacy;
-      $("paper").append(n);
-    }
-  } catch (e) {
-  }
-}
+function initWeb(){cfg={contact:"仕途游戏研究团队"}}
 async function copyKey(){try{await navigator.clipboard.writeText(token);alert("已复制，请私下保存。")}catch{prompt("请复制撤回码",token)}}
 function privacy() {
   if ($("dialog").open) $("dialog").close();
   if (!cfg.contact) return show("研究关闭", "此站未启用数据记录。");
-  const info=`<details><summary>了解详情</summary><p>仕途游戏研究团队按本局随机编号记录来源、城市、回合、职位、议题、事件、协办人、选项、批示、时间、指标与结果。仅站点所有者可查看和导出。默认不保存 IP。GitHub Pages、Sites 和 Cloudflare 会处理网络连接，可能跨境处理。</p><p>30 天后停止查询，后续参与请求会清理过期记录。页脚可停止并删除在线记录，已导出的副本不会自动删除。请在关闭页面前保留撤回码。</p></details>`;
+  const info=`<details><summary>了解详情</summary><p>仕途游戏研究团队按本局随机编号记录来源、城市、回合、职位、议题、事件、协办人、选项、批示、时间、指标与结果。仅站点所有者可查看和导出。默认不保存 IP。GitHub Pages、Sites 和 Cloudflare 会处理网络连接，可能跨境处理。</p><p>新版记录长期保存，直至撤回。可在页脚查看撤回码并删除在线记录。已导出的副本需另行删除。</p></details>`;
   if(token){
     show("研究记录已开启",`<p>${pending.size?pending.size+" 条批示待确认，关闭页面前请保持联网。<button onclick=syncEvents()>重试</button>":"已提交的批示均已确认。"}IP 授权已${ipConsent?"开启":"关闭"}。</p><details><summary>查看撤回码（原删除码）</summary><p style="overflow-wrap:anywhere;user-select:all">${token}</p><p>请私下保存，勿分享此码。<button onclick="copyKey()">复制撤回码</button></p></details>`+info+`<button onclick="forget(token)">停止并删除</button>`);
     return;
   }
-  show("自愿参与 · 仅限成年人",`<p>同意后，你填写的年龄段、性别、本局后续批示和结果将用于游戏研究。跳过不影响游玩，随时可撤回。</p>`+info+`<p><label><input type="checkbox" id="ipOpt"> 另行同意保存完整 IP，用于分析重复参与（可选）</label></p><button onclick="agree()">我已成年，同意参加</button><button onclick="$('dialog').close()">返回</button><button onclick="forget(prompt('输入撤回码或原删除码'))">凭撤回码删除</button>`);
+  show("自愿参与 · 仅限成年人",`<p>你的年龄段、性别和之后的批示与结果将用于游戏行为研究。记录长期保存，直至撤回。不参加也能玩。</p>`+info+`<p><label><input type="checkbox" id="ipOpt"> 另行同意保存完整 IP，用于分析重复参与，保留至撤回（可选）</label></p><button onclick="agree()">我已成年，同意参加</button><button onclick="$('dialog').close()">返回</button><button onclick="forget(prompt('输入撤回码或原删除码'))">凭撤回码删除</button>`);
 }
 async function agree() {
   if (!window.crypto || !window.crypto.getRandomValues || !window.fetch) return alert("此浏览器不支持研究记录，游戏仍可正常进行。");
-  if(demo.age==="未满18岁")return alert("未成年人请直接体验。");if(token || agree.busy)return; agree.busy=true; const opt=$("ipOpt").checked===true;
+  if(!$("intro").hidden)readDemo();if(demo.age==="未满18岁")return alert("未成年人请正常游玩。");if(token || agree.busy)return; agree.busy=true; const opt=$("ipOpt").checked===true;
   let t = Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
   try {
-    await post({ token: t, consent: 4 });
+    await post({ token: t, consent: 5 });
     ipConsent=opt; token = t;
     $("privacy").textContent = "记录中 · 删除码与撤回";
     if($("dialog").open)$("dialog").close();if(!$("intro").hidden)enterGame();
   } catch (e) {
-    alert("未开启记录，请选择直接体验。");
+    alert("未开启记录，仍可继续游戏。");
   } finally {agree.busy=false}
 }
 async function post(data) {
@@ -474,7 +461,7 @@ async function forget(t) {
   } catch (e) {
     prompt("删除未成功，请复制此码稍后重试", t);
   }
-  $("privacy").textContent = token ? "记录中 · 删除码与撤回" : "研究记录：关闭";
+  $("privacy").textContent = token ? "记录中 · 删除码与撤回" : "隐私设置";
 }
 roles[-2]="街道办事员";roles[-1]="副区长";
 desks[-2]=["街道议事会","街道办负责协调社区事务。你先走访，再向街道提交建议，不能自行决定土地用途或财政拨款。","商户代表|社区社工|居民代表"];
@@ -514,7 +501,7 @@ function poster(){
  const url=c.toDataURL("image/png");
  show("保存结果",'<a download="仕途手记.png" href="'+url+'">下载 PNG 图片</a><p>手机也可长按图片保存。</p><img style="width:100%" alt="职业生涯手记" src="'+url+'">')
 }
-function policy(){const content="<h3>一、适用范围</h3><p>本说明适用于《仕途》绘本版。免登录，游戏结局在浏览器内生成，不参加研究也能看完整结果。</p><h3>二、你可以选择</h3><p>年龄段与性别可不填。仅成年人主动同意后，才向研究后台发送本局后续数据。未成年人请直接体验。完整 IP 另行选择。</p><h3>三、记录内容</h3><p>包括随机局次、入口、所填年龄段和性别、城市、角色、回合、议题、协办人、备选项、选择、事件、时间和变化前后的指标及结局。不会主动索取真实姓名、微信 ID 或通讯录。同局数据可关联，不能保证完全匿名。</p><h3>四、用途</h3><p>用于分析游戏中的选择和关卡偏好。自愿提供的 IP 仅用于考察重复参与，可能关联个人，也可能是共用网络地址。</p><h3>五、查看和披露</h3><p>仅站点所有者通过独立账号查看和导出研究库。IP 单独导出。研究记录不发布在公开仓库。托管服务会处理网络连接，依法可能需要提供相关信息。</p><h3>六、保存</h3><p>GitHub Pages、Sites 与 Cloudflare 提供网络服务，处理可能跨境。后台在本局开启记录 30 天后停止提供查询，下次同意请求触发清理。站点所有者可将不含 IP 的决策表加密备份到 GitHub 私有仓库。导出副本不会自动同步删除。</p><h3>七、安全</h3><p>请私下保留撤回码，勿公开发送。网络可能中断，提交不一定成功。刷新丢失游戏进度，不会撤回已发送的记录。</p><h3>八、你的权利</h3><p>在页脚选择停止并删除，或在重新打开后凭撤回码删除。需要核对、更正、删除导出副本或反馈未成年人问题，请私下联系运营方。</p><h3>九、变更</h3><p>如果收集范围或用途发生实质变化，应重新征求同意。</p><h3>十、联系方式</h3><p>请通过游戏分享者私下联系运营方。不要在公开讨论区留下个人信息。</p>";show("仕途 · 隐私协议",'<p>直接体验无需账号，决策不会上传。参加研究后，可随时凭撤回码删除在线记录。</p>'+content.replace(/<h3>(.*?)<\/h3>(.*?)(?=<h3>|$)/g,"<details><summary>$1</summary>$2</details>")+'<button onclick="privacy()">管理参与和撤回</button>')}
+function policy(){const content="<h3>一、适用范围</h3><p>本说明适用于《仕途》绘本版。免登录，游戏结局在浏览器内生成，不参加研究也能看完整结果。</p><h3>二、你可以选择</h3><p>年龄段与性别可不填。仅成年人主动同意后，才向研究后台发送本局后续数据。未成年人请正常游玩。完整 IP 另行选择。</p><h3>三、记录内容</h3><p>包括随机局次、入口、所填年龄段和性别、城市、角色、回合、议题、协办人、备选项、选择、事件、时间和变化前后的指标及结局。不会主动索取真实姓名、微信 ID 或通讯录。同局数据可关联，不能保证完全匿名。</p><h3>四、用途</h3><p>用于分析游戏中的选择和关卡偏好。自愿提供的 IP 仅用于考察重复参与，可能关联个人，也可能是共用网络地址。</p><h3>五、查看和披露</h3><p>仅站点所有者通过独立账号查看和导出研究库。IP 单独导出。研究记录不发布在公开仓库。托管服务会处理网络连接，依法可能需要提供相关信息。</p><h3>六、保存</h3><p>GitHub Pages、Sites 与 Cloudflare 提供网络服务，处理可能跨境。新版授权的记录（包括另行同意的 IP）不自动过期，保留至撤回。旧版按原约定保留 30 天。站点所有者可将不含 IP 的决策表加密备份到 GitHub 私有仓库。导出副本不会自动同步删除。</p><h3>七、安全</h3><p>请私下保留撤回码，勿公开发送。网络可能中断，提交不一定成功。刷新丢失游戏进度，不会撤回已发送的记录。</p><h3>八、你的权利</h3><p>在页脚选择停止并删除，或在重新打开后凭撤回码删除。需要核对、更正、删除导出副本或反馈未成年人问题，请私下联系运营方。</p><h3>九、变更</h3><p>如果收集范围或用途发生实质变化，应重新征求同意。</p><h3>十、联系方式</h3><p>请通过游戏分享者私下联系运营方。不要在公开讨论区留下个人信息。</p>";show("仕途 · 隐私协议",'<p>无需登录，默认不上传决策。参加研究后，可随时凭撤回码删除在线记录。</p>'+content.replace(/<h3>(.*?)<\/h3>(.*?)(?=<h3>|$)/g,"<details><summary>$1</summary>$2</details>")+'<button onclick="privacy()">自愿参与研究或撤回</button>')}
 
 if(typeof getComputedStyle==="function"){const a=document.createElement("span");a.className="roleArt";document.body.append(a);$("rankSheet").src=getComputedStyle(a).backgroundImage.slice(4,-1).replace(/["']/g,"");a.remove()}
 scene();
