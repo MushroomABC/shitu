@@ -10,7 +10,7 @@ main>*{min-width:0}body{overflow-wrap:break-word}body footer{padding-bottom:calc
 @media(max-width:420px){header>svg{display:none}header{gap:1px}header button{padding:5px 8px}.paper{padding:13px}.party{font-size:14px}.party small{font-size:13px}.date b{font-size:18px}.industries{font-size:12px}.choice i{margin-right:5px}.metric small{font-size:13px}.person{gap:7px}}
 </style><header><svg width="41" height="41" viewBox="0 0 40 40" fill="none" stroke="#eed39f" stroke-width="2"><rect x="2" y="2" width="36" height="36" rx="5"/><path d="M6 17L20 8 34 17H6M11 20V29M17 20V29M23 20V29M29 20V29M7 32H33"/></svg><h1>仕途</h1><small>一城起步 · 一生抉择</small><button class="push" onclick="school()">入门课</button><button onclick="journal()">履历</button><button onclick="again()">重开</button></header>
 <main><aside><div class="city"><svg viewBox="0 0 600 218" id="scene"></svg><div class="date" id="date"></div><small id="place"></small></div><div id="board" class="dashboard"></div></aside><article id="paper" class="paper"></article></main>
-<footer>虚构人物与事件　·　制度知识见入门课　·　无存档，关闭或刷新即结束本局</footer>
+<footer><button onclick="privacy()" id="privacy">研究记录：关闭</button><span id="sponsor"></span>虚构人物与事件　·　制度知识见入门课　·　无存档，关闭或刷新即结束本局</footer>
 <dialog id="dialog"><div class="row"><h2 id="title"></h2><button onclick="$('dialog').close()">关闭 ×</button></div><div id="body"></div></dialog>
 <noscript>请启用 JavaScript 后重新打开游戏。</noscript><script>(function() {
   var d = document.getElementById("dialog");
@@ -80,7 +80,7 @@ function setup(i) {
   $("date").innerHTML = "<b>组织调任</b>第一站 · 地级市";
   $("place").textContent = "待赴任";
   $("board").innerHTML = "<b>拟任城市画像</b>" + picture(i) + '<div class="row"><b>人口 ' + c[2] + " 万</b><b>二产 " + c[3] + "%</b><b>三产 " + c[4] + '%</b></div><div class="note">' + ["产业链齐全，扩大生产容易，转型成本高。", "科研团队等待第一笔订单，产业方向未定。", "高校和服务业集中，留住毕业生是关键。", "小体量港城，外贸依赖大，财政空间有限。"][i] + "</div><small>模拟档案 · " + c[1] + "城市 · 地区生产总值 " + c[5] + " 亿元。城市与人物均为虚构，基础指标参考历史样本。</small>";
-  page('<div class="row meta">干部调任档案 <span class="red">新任市长</span></div><h2>你想从怎样的城市起步？</h2>' + person(0, "你今年 33 岁。选一种城市基础，我来分配岗位。接下来的 32 年，你会遇到产业风口、利益诱惑与人事变动。") + '<div class="choices">' + ["制造业强市|财力充足，工厂密集", "科创成长城|有技术储备，需要押注产业", "内陆大学城|人口众多，服务业发达", "沿海港口城|外贸活跃，规模较小"].map((x, j) => '<button class="choice ' + (j === i ? "selected" : "") + '" onclick="setup(' + j + ')"><i>' + ["甲", "乙", "丙", "丁"][j] + "</i><span><b>" + x.split("|")[0] + "</b><small>" + x.split("|")[1] + "</small></span></button>").join("") + '</div><button class="next" onclick="start()">接受任命 · 前往' + c[0] + '市 →</button><p class="mini">一局 16 次决策，约 8 分钟。可随时点入门课。</p>');
+  page('<div class="row meta">干部调任档案 <span class="red">新任市长</span></div><h2>你想从怎样的城市起步？</h2>' + person(0, "你今年 33 岁。选一种城市基础，我来分配岗位。接下来的 32 年，你会遇到产业风口、利益诱惑与人事变动。") + '<div class="choices">' + ["制造业强市|财力充足，工厂密集", "科创成长城|有技术储备，需要押注产业", "内陆大学城|人口众多，服务业发达", "沿海港口城|外贸活跃，规模较小"].map((x, j) => '<button class="choice ' + (j === i ? "selected" : "") + '" onclick="setup(' + j + ')"><i>' + ["甲", "乙", "丙", "丁"][j] + "</i><span><b>" + x.split("|")[0] + "</b><small>" + x.split("|")[1] + "</small></span></button>").join("") + '</div><button class="next" onclick="start()">接受任命 · 前往' + c[0] + '市 </button><p class="mini">一局 16 次决策，约 8 分钟。可随时点入门课。</p>');
 }
 function start() {
   let c = cities[sel];
@@ -248,7 +248,7 @@ function decide(i) {
   if (phase !== "file") return;
   phase = "receipt";
   let o = now.opts[i], v0 = s.v.slice(), old = roles[s.r], q = ++s.q, age = 33 + q * 2, news = [], pic = now.who % 4;
-  record(i);
+  const beforeRank = s.r;
   let mode = rule(i);
   if (mode.includes("退回")) {
     add([0, 0, 0, -2, -5]);
@@ -319,6 +319,7 @@ function decide(i) {
   s.log.push(old + " · " + now.title + "<br>" + age + " 岁 · " + old + "｜" + o.name + "<br>" + news.join(" ") + " " + prom);
   s.history.push(i);
   s.end = fallen ? "落马" : q === 16 ? "退休" : "";
+  record(i, v0, beforeRank, news);
   board();
   page('<div class="row meta">' + age + ' 岁　·　执行回执 <span class="stamp">' + (fallen ? "问责" : news.length ? "快讯" : "已办结") + "</span></div>" + picture(pic) + "<h2>" + (news.shift() || o.name) + "</h2>" + news.map((x) => "<p>" + x + "</p>").join("") + '<div class="tags">' + s.v.map((x, j) => {
     let y = Math.round((x - v0[j]) * 100) / 100;
@@ -330,10 +331,76 @@ function advance() {
   if (!s.end) return openFile();
   phase = "end";
   let failed = s.end === "落马";
-  page('<div class="letter">个人任职档案 · 封卷</div>' + person(failed ? 5 : 0, failed ? "曾经的项目经不起审查。经济成绩无法抵消违纪违法责任。" : "你的任期结束了。城市还会继续生长。") + "<h2>" + (33 + 2 * s.q) + " 岁 · " + roles[s.r] + (failed ? "任上落马" : "任满退休") + "</h2><p>从" + s.city + "市长出发，历经 " + s.q * 2 + " 年，晋升 " + s.r + " 次，抓住 " + s.wins + ' 次产业机遇。</p><div class="note">挂牌价 ' + cities[sel][6] + " → " + s.v[2] + " 元/㎡<br>人口 " + cities[sel][2] + " → " + s.v[9] + " 万人<br>民意 58 → " + s.v[3] + "　财政余额 " + s.v[1] + " 亿</div><p>" + (s.wins >= 2 ? "你任内的产业集群让城市跻身游戏中的一线梯队。" : "这座城市仍在寻找下一轮增长动力。") + '</p><button class="next" onclick="journal()">翻阅完整履历</button><button class="next" onclick="location.reload()">重新选择城市</button>');
+  page('<div class="letter">个人任职档案 · 封卷</div>' + person(failed ? 5 : 0, failed ? "曾经的项目经不起审查。经济成绩无法抵消违纪违法责任。" : "你的任期结束了。城市还会继续生长。") + "<h2>" + (33 + 2 * s.q) + " 岁 · " + roles[s.r] + (failed ? "任上落马" : "任满退休") + "</h2><p>从" + s.city + "市长出发，历经 " + s.q * 2 + " 年，晋升 " + s.r + " 次，抓住 " + s.wins + ' 次产业机遇。</p><div class="note">挂牌价 ' + cities[sel][6] + "  " + s.v[2] + " 元/㎡<br>人口 " + cities[sel][2] + "  " + s.v[9] + " 万人<br>民意 58  " + s.v[3] + "　财政余额 " + s.v[1] + " 亿</div><p>" + (s.wins >= 2 ? "你任内的产业集群让城市跻身游戏中的一线梯队。" : "这座城市仍在寻找下一轮增长动力。") + '</p><button class="next" onclick="journal()">翻阅完整履历</button><button class="next" onclick="location.reload()">重新选择城市</button>');
 }
-function record() {
+let token = "", cfg = {}, chain = Promise.resolve();
+async function initWeb() {
+  try {
+    cfg={contact:"仕途游戏研究团队 · 撤回方式见下方"};
+    if (cfg.contact) {
+      let n = document.createElement("button");
+      n.className = "tiny";
+      n.textContent = "可选：了解决策研究（默认关闭）";
+      n.onclick = privacy;
+      $("paper").append(n);
+    }
+  } catch (e) {
+  }
+}
+function privacy() {
+  if ($("dialog").open) $("dialog").close();
+  if (!cfg.contact) return show("研究关闭", "此站未启用数据记录。");
+  show("自愿参与 · 仅限成年人", '<p id="operator"></p><p>仅用于游戏决策与关卡偏好实证研究，由站点所有者查看和导出。仅在同意后发送本局随机编号、起点、回合、职位、议题编号、突发事件、协办人编号、可选方案、最终批示、时间及前后模拟指标和结果。不会记录姓名、设备指纹或存档。网络服务会处理连接地址。本局记录可关联。游戏由 GitHub Pages 或 Sites 提供，记录入口来源，决策发送至 Sites 和 Cloudflare 后台，可能跨境处理。30 天后停止提供查询，在后续请求时清理。撤回会删除在线记录，已导出的副本不会自动同步。</p><p>拒绝不影响玩法。可随时在页脚撤回并删除，关闭前请保留删除码，重新打开也可凭码删除。</p>' + (token ? '<p style="overflow-wrap:anywhere">删除码 ' + token + '</p><button class="next" onclick="forget(token)">停止并删除</button>' : `<button class="next" onclick="agree()">我已成年，自愿开启记录</button><button onclick="$('dialog').close()">不参加</button><button onclick="forget(prompt('输入删除码'))">用删除码清除</button>`));
+  $("operator").textContent = "研究运营方：" + cfg.contact;
+}
+async function agree() {
+  if (!window.crypto || !window.crypto.getRandomValues || !window.fetch) return alert("此浏览器不支持研究记录，游戏仍可正常进行。");
+  if(token || agree.busy)return; agree.busy=true;
+  let t = Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
+  try {
+    await post({ token: t, consent: 3 });
+    token = t;
+    $("privacy").textContent = "记录中 · 撤回";
+    privacy();
+  } catch (e) {
+    alert("未开启记录，可以正常游玩。");
+  } finally {agree.busy=false}
+}
+async function post(data) {
+  for(let attempt=0;attempt<3;attempt++){
+    const ctl=typeof AbortController==="function"?new AbortController():null;
+    const timer=setTimeout(()=>{if(ctl)ctl.abort()},8000);
+    try{
+      const r=await fetch("https://shitu-city-career.mushroom-abc.chatgpt.site/event",{credentials:"omit",referrerPolicy:"no-referrer",signal:ctl?ctl.signal:undefined,keepalive:true,method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+      if(r.ok && (await r.json()).ok===true)return;
+      if(r.status>=400 && r.status<500)break;
+    }catch(e){}finally{clearTimeout(timer)}
+    if(attempt<2)await new Promise(resolve=>setTimeout(resolve,600*(attempt+1)));
+  }
+  throw Error("提交未确认");
+}
+function record(i, before, rank, news) {
+  if (!token) return;
+  let d = { token, v: 3, city: sel, q: s.q, rank, card: slot, role: roles[rank], cityName: s.city, title: now.title, options: now.opts.map((o) => o.name), choice: now.opts[i].name, before, after: s.v.slice(), nextRank: s.r, result: s.end, news: news.join(" / "), advisorName: consult < 0 ? "" : players[consult + 1][0], shock: shock ? ["外需", "寒潮", "财税", "人才"].indexOf(shock.slice(0, 2)) : -1, advisor: consult, pick: i };
+  chain = chain.then(() => token===d.token ? post(d) : null).catch(() => {
+    $("privacy").textContent = "部分回合未确认 · 管理记录";
+  });
+}
+async function forget(t) {
+  if (!t) return;
+  if (!/^[a-f0-9]{48}$/.test(t)) return alert("删除码无效");
+  if (token === t) token = "";
+  $("dialog").close();
+  await chain;
+  try {
+    await post({ token: t, remove: true });
+    alert("删除请求已完成");
+  } catch (e) {
+    prompt("删除未成功，请复制此码稍后重试", t);
+  }
+  $("privacy").textContent = token ? "记录中 · 撤回" : "研究记录：关闭";
 }
 scene();
 setup(1);
+initWeb();
 </script></body></html>
