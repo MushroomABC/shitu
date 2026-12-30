@@ -333,14 +333,14 @@ function advance() {
   let failed = s.end === "落马";
   page('<div class="letter">个人任职档案 · 封卷</div>' + person(failed ? 5 : 0, failed ? "曾经的项目经不起审查。经济成绩无法抵消违纪违法责任。" : "你的任期结束了。城市还会继续生长。") + "<h2>" + (33 + 2 * s.q) + " 岁 · " + roles[s.r] + (failed ? "任上落马" : "任满退休") + "</h2><p>从" + s.city + "市长出发，历经 " + s.q * 2 + " 年，晋升 " + s.r + " 次，抓住 " + s.wins + ' 次产业机遇。</p><div class="note">挂牌价 ' + cities[sel][6] + "  " + s.v[2] + " 元/㎡<br>人口 " + cities[sel][2] + "  " + s.v[9] + " 万人<br>民意 58  " + s.v[3] + "　财政余额 " + s.v[1] + " 亿</div><p>" + (s.wins >= 2 ? "你任内的产业集群让城市跻身游戏中的一线梯队。" : "这座城市仍在寻找下一轮增长动力。") + '</p><button class="next" onclick="journal()">翻阅完整履历</button><button class="next" onclick="location.reload()">重新选择城市</button>');
 }
-let token = "", cfg = {}, chain = Promise.resolve();
+let ipConsent=false;let token = "", cfg = {}, chain = Promise.resolve();
 async function initWeb() {
   try {
     cfg={contact:"仕途游戏研究团队 · 撤回方式见下方"};
     if (cfg.contact) {
       let n = document.createElement("button");
       n.className = "tiny";
-      n.textContent = "可选：了解决策研究（默认关闭）";
+      n.textContent = "自愿参与决策研究";
       n.onclick = privacy;
       $("paper").append(n);
     }
@@ -350,16 +350,16 @@ async function initWeb() {
 function privacy() {
   if ($("dialog").open) $("dialog").close();
   if (!cfg.contact) return show("研究关闭", "此站未启用数据记录。");
-  show("自愿参与 · 仅限成年人", '<p id="operator"></p><p>仅用于游戏决策与关卡偏好实证研究，由站点所有者查看和导出。仅在同意后发送本局随机编号、起点、回合、职位、议题编号、突发事件、协办人编号、可选方案、最终批示、时间及前后模拟指标和结果。不会记录姓名、设备指纹或存档。网络服务会处理连接地址。本局记录可关联。游戏由 GitHub Pages 或 Sites 提供，记录入口来源，决策发送至 Sites 和 Cloudflare 后台，可能跨境处理。30 天后停止提供查询，在后续请求时清理。撤回会删除在线记录，已导出的副本不会自动同步。</p><p>拒绝不影响玩法。可随时在页脚撤回并删除，关闭前请保留删除码，重新打开也可凭码删除。</p>' + (token ? '<p style="overflow-wrap:anywhere">删除码 ' + token + '</p><button class="next" onclick="forget(token)">停止并删除</button>' : `<button class="next" onclick="agree()">我已成年，自愿开启记录</button><button onclick="$('dialog').close()">不参加</button><button onclick="forget(prompt('输入删除码'))">用删除码清除</button>`));
+  show("自愿参与 · 仅限成年人", '<p id="operator"></p><p>参加后，系统会按局记录此后的每次批示、选项、城市、职位、事件、时间与指标变化，用于研究游戏决策。只有站点所有者可查看和导出。拒绝不影响游玩。</p><p>可在页脚撤回并删除在线记录。请保留删除码，已导出的副本不会自动删除。</p><details><summary>数据处理与保存期限</summary><p>本局通过随机编号关联。研究库默认不保存 IP，不采集姓名或设备指纹。GitHub Pages、Sites 和 Cloudflare 会处理网络连接，可能涉及跨境处理。记录包含入口来源，30 天后停止查询，后续参与请求触发清理。关闭页面后仍可凭删除码删除。</p></details>' + (token ? '<p style="overflow-wrap:anywhere">IP 记录 ' + (ipConsent?"已同意":"关闭") + '<br>删除码 ' + token + '</p><button class="next" onclick="forget(token)">停止并删除</button>' : `<p><label><input type="checkbox" id="ipOpt"> 可选 · 另行同意每次批示时保存完整 IP，用于分析重复参与。IP 可能关联个人，由站点所有者单独导出，保存与撤回规则同上。</label></p><button onclick="agree()">我已成年，同意参加</button><button onclick="$('dialog').close()">不参加</button><button onclick="forget(prompt('输入删除码'))">用删除码清除</button>`));
   $("operator").textContent = "研究运营方：" + cfg.contact;
 }
 async function agree() {
   if (!window.crypto || !window.crypto.getRandomValues || !window.fetch) return alert("此浏览器不支持研究记录，游戏仍可正常进行。");
-  if(token || agree.busy)return; agree.busy=true;
+  if(token || agree.busy)return; agree.busy=true; const opt=$("ipOpt").checked===true;
   let t = Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
   try {
     await post({ token: t, consent: 3 });
-    token = t;
+    ipConsent=opt; token = t;
     $("privacy").textContent = "记录中 · 撤回";
     privacy();
   } catch (e) {
@@ -381,7 +381,7 @@ async function post(data) {
 }
 function record(i, before, rank, news) {
   if (!token) return;
-  let d = { token, v: 3, city: sel, q: s.q, rank, card: slot, role: roles[rank], cityName: s.city, title: now.title, options: now.opts.map((o) => o.name), choice: now.opts[i].name, before, after: s.v.slice(), nextRank: s.r, result: s.end, news: news.join(" / "), advisorName: consult < 0 ? "" : players[consult + 1][0], shock: shock ? ["外需", "寒潮", "财税", "人才"].indexOf(shock.slice(0, 2)) : -1, advisor: consult, pick: i };
+  let d = { token, ipConsent, v: 3, city: sel, q: s.q, rank, card: slot, role: roles[rank], cityName: s.city, title: now.title, options: now.opts.map((o) => o.name), choice: now.opts[i].name, before, after: s.v.slice(), nextRank: s.r, result: s.end, news: news.join(" / "), advisorName: consult < 0 ? "" : players[consult + 1][0], shock: shock ? ["外需", "寒潮", "财税", "人才"].indexOf(shock.slice(0, 2)) : -1, advisor: consult, pick: i };
   chain = chain.then(() => token===d.token ? post(d) : null).catch(() => {
     $("privacy").textContent = "部分回合未确认 · 管理记录";
   });
