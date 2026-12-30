@@ -1,0 +1,339 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仕途 · 从市长到退休</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#112f35;color:#163837;font:17px/1.6 "Times New Roman","Songti SC",SimSun,serif}button,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none}button:focus-visible{outline:3px solid #dda64e}header,main,footer{max-width:1480px;margin:auto;padding:0 3vw}header{height:90px;display:flex;align-items:center;gap:16px;color:#f7efdc}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:3px}header small{color:#b9d0c8;letter-spacing:2px}header button,footer button{border:1px solid #78918d;border-radius:5px;padding:6px 15px}header button:hover,footer button:hover{background:#315459}.push{margin-left:auto}main{display:grid;grid-template-columns: minmax(380px, .93fr) minmax(500px,1.15fr);gap:2.5vw;align-items:start}aside{background:#e5e7dc;border-radius:9px;overflow:hidden}.city{position:relative;background:#efc691}.city svg{width:100%;display:block}.date{position:absolute;top:7%;left:5%;font-weight:bold;font-size:20px}.date b{display:block;font-size:clamp(23px,2vw,34px);letter-spacing:2px}.city small{position:absolute;bottom:6%;right:5%;color:white;letter-spacing:2px}.dashboard{padding:18px 5% 22px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 12px;margin:15px 0}.metric{border-bottom:1px solid #bdc9be;padding-bottom:7px}.metric b{display:block;font-size:clamp(22px,1.95vw,30px);line-height:1.25}.metric small,small{font-size:14px}.metric em{font-size:14px;font-style:normal;margin-left:5px}.up{color:#087565}.down{color:#af442e}.bar{display:flex;overflow:hidden;height:12px;border-radius:3px;margin:9px 0}.bar i{transition:width .5s}.industries{font-size:15px}.dot{display:inline-block;width:9px;height:9px;margin-right:5px}.parties{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.party{background:#d3ded1;border-radius:4px;text-align:center;padding:7px 0;font-size:15px}.party strong{font-size:20px;margin-left:6px}.party:hover{background:#c4d6c8}.sub{color:#516c63;font-size:14px}.section{margin-top:18px}.paper{position:relative;background:#fffbef;background-image:repeating-linear-gradient(0deg,transparent,transparent 4px,#64563a03 5px);padding:25px clamp(24px,3vw,52px) 30px;box-shadow:5px 6px #d6cfba,10px 11px #938e7e,0 20px 40px #061d2144;border-radius:2px;min-height:650px}.arrive{animation:in .35s ease-out}@keyframes in{from{transform:translateY(12px);opacity:.6}}.meta{font-size:15px;color:#706753;letter-spacing:1px}.red{color:#a62f25}.letter{color:#a62f25;text-align:center;font-weight:700;font-size:clamp(24px,2vw,34px);letter-spacing:4px;border-bottom:4px double #b24236;padding:12px 0 9px;margin-bottom:15px}.paper h2{font-size:clamp(23px,1.85vw,30px);line-height:1.4;margin:12px 0}.paper p{margin:10px 0}.note{padding:10px 14px;background:#eee9d9;border-left:3px solid #bd924b;font-size:16px;margin:15px 0}.choices{display:grid;gap:9px;margin:10px 0}.choice{display:flex;align-items:center;gap:13px;text-align:left;border:1px solid #c8c7b6;border-radius:5px;padding:11px 15px;background:#fffdf5;line-height:1.45}.choice:hover{background:#e2eee3;border-color:#28745f;transform:translateX(2px)}.choice i{font-style:normal;border-radius:50%;border:1px solid #94a99c;min-width:32px;text-align:center;line-height:30px}.choice b{font-size:18px}.choice small{display:block;color:#566b61;font-size:15px;margin-top:3px}.choice:after{content:'›';margin-left:auto;font-size:24px}.choice[disabled]{opacity:.46;cursor:not-allowed}.next{background:#176457;color:white;border-radius:4px;padding:12px 22px;font-weight:bold;width:100%;margin-top:15px}.next:hover{background:#104c44}.stamp{display:inline-block;color:#ab382c;border:3px double;padding:2px 12px;transform:rotate(-6deg);font-size:21px;letter-spacing:4px;font-weight:bold}.result{padding:14px 0;border-bottom:1px dashed #baad93}.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tags span{padding:4px 10px;background:#e8ede1;font-size:15px;border-radius:3px}.progress{display:flex;gap:4px;margin:7px 0}.progress i{height:5px;flex:1;background:#c2ccc2}.progress .on{background:#247568}.progress .now{background:#c98342}footer{display:flex;align-items:center;gap:12px;color:#c6d4cb;padding-top:28px;padding-bottom:22px;font-size:14px}dialog{background:#fffbef;color:#163837;width:min(590px,94vw);max-height:85vh;border:0;border-radius:7px;padding:26px}dialog::backdrop{background:#061c22ad}dialog p{margin:12px 0}hr{border:0;border-bottom:1px solid #b7bcae}#pending{margin-top:13px;font-size:15px}#pending button{padding:0;text-align:left;text-decoration:underline;text-underline-offset:4px}#tips{font-size:14px;color:#786c52}#brief{font-size:18px}.tiny{font-size:14px;border-bottom:1px solid currentColor;padding:0}.warn{color:#b24236}
+@media(max-width:960px){main{grid-template-columns:1fr;gap:18px;max-width:740px}header{height:74px;gap:8px}header small,.logo{display:none}header button{padding:5px 9px;font-size:15px}h1{font-size:22px}aside{display:grid;grid-template-columns:1fr}.city{height:104px;overflow:hidden}.city svg{height:100%;width:100%;object-fit:cover}.date{font-size:16px;text-shadow:0 0 6px #fff;background:#fbefdcbd;padding:1px 8px}.dashboard{padding:12px 4%}.grid{gap:6px;margin:8px 0}.metric b{font-size:22px}.section{margin-top:10px}.paper{min-height:0;margin-right:6px}.parties{gap:4px}.party{font-size:14px}.party strong{font-size:16px;margin-left:3px}.industries{font-size:13px}footer{flex-wrap:wrap}.choice{padding:10px}.paper{padding:18px}.letter{letter-spacing:1px}.meta{font-size:13px}}
+.face{width:85px;flex:none;border-radius:45px;background:#d2dfd5;border:3px solid #fff;box-shadow:0 0 0 1px #c2c4ad}.person{display:flex;align-items:center;gap:17px;margin:16px 0}.person p{font-size:16px;line-height:1.45;margin:4px 0}.paper{min-height:590px}.letter{font-size:24px;padding-top:5px}.paper h2{font-size:26px}.hero{display:block;width:100%;height:135px;background:#bdd5cd;border-radius:5px;margin:12px 0;object-fit:cover}.choice{padding:10px 13px}.choice i{color:#21675d}.badge{background:#1a554d;color:#fff;padding:3px 10px;border-radius:3px;font-size:15px}.note{font-size:16px}.mini{font-size:15px;color:#665944}.grid{margin-bottom:10px}.party{font-size:15px}.party strong{font-size:17px}.paper select{max-width:100%;padding:7px;border-radius:4px;background:#fffcf2;border:1px solid #9ca99c}.person b{font-size:18px}.paper p{line-height:1.55}.metric em{font-size:13px}.paper h3{font-size:19px}.fact{font-size:15px;background:#e4eee8;padding:12px;margin:12px 0;border-radius:4px}.actions{display:flex;gap:8px}.actions button{flex:1}.actions button+button{background:#8b5e32}a{color:#146451}#journal{font-size:16px}.city small{background:#113c43aa;padding:2px 8px}.tone{color:#a2332a}.choice.selected{background:#d7eadf;border-color:#12594f;box-shadow:inset 4px 0 #12594f}button:disabled{opacity:.5} @media(max-width:960px){.city svg{width:100%;height:auto;margin-top:-6%}.person .face{width:68px}.paper h2{font-size:22px}.hero{height:105px}header{padding:0 2%}header button{font-size:14px}#board.compact{display:none}.date b{font-size:20px}.date{font-size:14px}}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button{touch-action:manipulation;-webkit-appearance:none}dialog:not([open]){display:none}dialog[open]{display:block}dialog.legacy{position:fixed;top:7%;bottom:auto;left:0;right:0;margin:auto;z-index:1000;width:90%;max-width:590px;box-shadow:0 0 0 200vmax rgba(4,22,22,.8);overflow:auto;-webkit-overflow-scrolling:touch}
+main>*{min-width:0}body{overflow-wrap:break-word}body footer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}h1{white-space:nowrap}
+@media(max-width:960px){main{display:block}aside{display:block;margin-bottom:16px}header button{min-height:41px;margin-left:4px}header .push{margin-left:auto}.choice{width:100%;white-space:normal;min-height:58px;margin:3px 0}.choice span{flex:1}.party{min-height:46px}.face{margin-right:6px}.paper{margin:0 7px 15px 0}.date{max-width:88%}.paper h2{font-size:22px}.metric b{font-size:20px}.paper h2,.letter{letter-spacing:0}.grid,.parties{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){header>svg{display:none}header{gap:1px}header button{padding:5px 8px}.paper{padding:13px}.party{font-size:14px}.party small{font-size:13px}.date b{font-size:18px}.industries{font-size:12px}.choice i{margin-right:5px}.metric small{font-size:13px}.person{gap:7px}}
+</style><header><svg width="41" height="41" viewBox="0 0 40 40" fill="none" stroke="#eed39f" stroke-width="2"><rect x="2" y="2" width="36" height="36" rx="5"/><path d="M6 17L20 8 34 17H6M11 20V29M17 20V29M23 20V29M29 20V29M7 32H33"/></svg><h1>仕途</h1><small>一城起步 · 一生抉择</small><button class="push" onclick="school()">入门课</button><button onclick="journal()">履历</button><button onclick="again()">重开</button></header>
+<main><aside><div class="city"><svg viewBox="0 0 600 218" id="scene"></svg><div class="date" id="date"></div><small id="place"></small></div><div id="board" class="dashboard"></div></aside><article id="paper" class="paper"></article></main>
+<footer>虚构人物与事件　·　制度知识见入门课　·　无存档，关闭或刷新即结束本局</footer>
+<dialog id="dialog"><div class="row"><h2 id="title"></h2><button onclick="$('dialog').close()">关闭 ×</button></div><div id="body"></div></dialog>
+<noscript>请启用 JavaScript 后重新打开游戏。</noscript><script>(function() {
+  var d = document.getElementById("dialog");
+  if (d && d.setAttribute && typeof d.showModal !== "function") {
+    d.classList.add("legacy");
+    d.showModal = function() {
+      this.setAttribute("open", "");
+      this.open = true;
+    };
+    d.close = function() {
+      this.removeAttribute("open");
+      this.open = false;
+    };
+  }
+})();
+const $ = (id) => document.getElementById(id);
+function scene() {
+  let art = '<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#accfc5"/><stop offset=".72" stop-color="#f9dfac"/></linearGradient><pattern id="win" width="8" height="10" patternUnits="userSpaceOnUse"><rect width="4" height="5" fill="#f7dd9d" opacity=".53"/></pattern></defs><rect width="600" height="218" fill="url(#sky)"/><circle cx="455" cy="54" r="35" fill="#fff0bf"/><path fill="#87afa0" d="M0 115L67 96 109 110 216 69 254 80 328 55 429 109 480 80 523 99 600 58V180H0Z"/><path fill="#5d9086" d="M0 104L80 127 157 112 203 123 309 87 417 130 550 90 600 110V170H0Z"/>';
+  for (let i = 0; i < 31; i++) {
+    let x = i * 21 - 12, h = 17 + i * 47 % 42 + (i > 10 && i < 20 ? 42 : 0) + (i === 16 ? 32 : 0), y = 170 - h, w = 18 + i % 4 * 3;
+    art += '<g transform="translate(' + x + " " + y + ')"><rect width="' + w + '" height="' + h + '" fill="' + ["#446e70", "#507e79", "#395c65", "#7b9990"][i % 4] + '"/><rect width="' + (w - 6) + '" height="' + h + '" fill="url(#win)"/><path d="M0 0h' + w + '" stroke="#264753" stroke-width="3"/></g>';
+  }
+  art += '<path d="M0 173Q64 139 154 166T350 166T600 159V180H0" fill="#345a50"/><path fill="#488888" d="M0 173H600V218H0Z"/><path d="M0 195H95m180 5h90m45-19h60m-59 11h80m-72 11h48m-80 8h104M100 187H240" stroke="#c1d4b5" stroke-width="2"/><g stroke="#f1e2bf" fill="none"><path d="M15 175Q104 156 152 93Q216 181 308 175M94 175L152 93 221 175M54 175L152 93 262 175" stroke-width="2"/><path d="M152 90V197M0 175H330" stroke-width="6"/></g><path d="M0 180H321" stroke="#264d4e" stroke-width="4"/><path d="M500 199h57l-8 8h-42Z" fill="#203f4c"/><path fill="#fbdfb2" d="M515 190h23v9h-23z"/><path d="M390 34l6 4 6-4m-30 10 5 3 5-3m134-13 7 4 7-4" stroke="#42615f" stroke-width="2" fill="none"/>';
+  $("scene").innerHTML = art;
+}
+const roles = ["市长", "市委书记", "副省长", "省长", "省委书记", "中央政治局委员", "中央政治局常委", "中共中央总书记"], titles = ["经济活力", "财政 · 亿", "房价 · 元/㎡", "民意", "组织信任", "廉洁风险", "邻市关系", "企业信心", "二产占比", "人口 · 万"], cities = [["铸星七号", "制造型", 1299, 46.83, 52.41, 26727, 18700, 83], ["启弦九号", "科创型", 1e3, 36.73, 60.73, 13508, 13600, 62], ["云帆三号", "内陆型", 1317, 29.09, 68.51, 13318, 12800, 56], ["潮汐六号", "港口型", 252, 42.53, 55.83, 4479, 16300, 45]], players = [["代号01", "组织部门联络员"], ["代号02", "上级协调组负责人"], ["代号03", "邻市市长"], ["代号04", "本地企业董事长"], ["代号05", "社区代表"], ["代号06", "纪检监察干部"], ["代号07", "产业研究员"]];
+let s, sel = 1, now, phase = "start", world, preview = 0;
+function face(i) {
+  i = (s == null ? void 0 : s.r) && i <= 3 && i > 0 ? (i + s.r) % 7 : i;
+  let female = [0, 2, 4].includes(i), color = ["#245967", "#29394b", "#8a4334", "#334a59", "#547666", "#2b4651", "#716048"][i];
+  return `<svg class="face" viewBox="0 0 100 100"><circle cx="50" cy="51" r="50" fill="${["#edc88f", "#a8c6bf", "#d1dabc"][i % 3]}"/><path fill="${color}" d="M3 103Q9 74 40 71H60Q92 75 97 103"/><path fill="#fff5de" d="M33 74L50 100 67 74 50 69Z"/><path fill="#b05037" d="M45 81L50 77 55 81 51 100H48Z"/><path fill="#d99d78" d="M41 60V75L50 82 59 75V60"/><path fill="#292f34" d="M18 63Q10 5 50 5T82 65L68 74H32Z" opacity="${female ? 1 : 0}"/><ellipse cx="50" cy="42" rx="${female ? 23 : 26}" ry="30" fill="#f3bf98"/><path fill="${i == 1 ? "#525457" : "#253439"}" d="M24 45Q11 7 46 5Q84 3 76 45L67 24Q52 ${i % 2 ? 34 : 19} 32 26Z"/><path d="M32 38l11 -1m14 0 11 1" stroke="#543d34" stroke-width="2"/><g fill="#242d36"><circle cx="39" cy="43" r="2"/><circle cx="61" cy="43" r="2"/></g><path d="M50 43L47 52H52M43 59Q50 ${i % 2 ? 59 : 65} 57 59" fill="none" stroke="#9f593f" stroke-width="1.7"/>${[1, 3, 6].includes(i) ? '<path d="M30 40h17v8q-8 6-17 0zm23 0h17v8q-8 6-17 0zM47 43h6" fill="none" stroke="#374750" stroke-width="2"/>' : ""}</svg>`;
+}
+function person(i, msg) {
+  return '<div class="person">' + face(i) + "<div><b>" + players[i][0] + "</b>　<small>" + players[i][1] + "</small><p>" + msg + "</p></div></div>";
+}
+function picture(i) {
+  let parts = ['<path d="M0 121L50 58 98 96 146 41 231 121" fill="#7eaaa1"/><g fill="#315e73" stroke="#dfe5d4" stroke-width="2"><path d="M20 110L54 65H166L135 110Z M48 110L80 65M76 110L108 65M105 110L137 65M34 90H149"/></g><path fill="#c78847" d="M195 40H236L218 69H241L197 118 209 82H185Z"/>', '<g transform="translate(38,17)"><rect x="0" width="126" height="104" rx="10" fill="#225563" stroke="#c99852" stroke-width="8"/><path stroke="#99ccba" stroke-width="3" fill="none" d="M14 12h52v23h40v45H57V54H32v35H14ZM80 12h28v12M65 93h42"/><rect x="43" y="35" width="37" height="32" fill="#e7be70"/></g><path fill="none" stroke="#235062" stroke-width="6" d="M190 109L220 65 260 88 300 29"/>', '<path fill="#417582" d="M10 120V55L60 29V54L105 30V57H134V120Z"/><path fill="#bd714b" d="M106 55V12H126V55Z"/><path stroke="#e7d399" stroke-width="13" stroke-dasharray="15 8" d="M20 81H125M20 102H125"/><circle cx="210" cy="76" r="43" fill="#567973"/><path d="M210 32V120M168 76H254" stroke="#e9d4a0" stroke-width="9"/>', '<path d="M0 116H600V145H0" fill="#518a91"/><path d="M0 100H310M90 132V27M0 95L90 32 183 98M178 98L250 32 322 98M250 32V139" stroke="#fdf1cf" stroke-width="6" fill="none"/><path fill="#b45636" d="M12 85h60v12H12Z"/>'];
+  return '<svg class="hero" viewBox="0 0 600 145" preserveAspectRatio="xMidYMid slice"><rect width="600" height="145" fill="#bcd8d3"/><circle cx="486" cy="60" r="51" fill="#ffe1a5"/>' + Array.from({ length: 20 }, (_, j) => '<rect x="' + j * 31 + '" y="' + (60 + j * 31 % 66) + '" width="30" height="95" fill="' + ["#7faaa7", "#658c91", "#9dbeb0"][j % 3] + '"/>').join("") + '<path fill="#345e64" d="M0 115H600V145H0Z"/>' + parts[i % 4] + '<path d="M410 110h130l-20 22h-90Z" fill="#153a4c"/><path d="M430 97h46v13h-46Z" fill="#fff4d8"/><path d="M480 91h32v19h-32Z" fill="#ba6744"/></svg>';
+}
+function show(t, h) {
+  $("title").textContent = t;
+  $("body").innerHTML = h;
+  $("dialog").showModal();
+  $("dialog").scrollTop = 0;
+}
+function school() {
+  show("从零读懂这份工作", `<p><b>谁来做决定？</b> 市长主持市政府工作，市委书记主持市委工作。党委领导，政府依法行政。重要事项需要集体讨论，游戏点击代表推动方案走完程序。</p><p><b>谁任命谁？</b> 市长、省长由本级人民代表大会选举。干部选拔涉及推荐、考察和集体讨论等环节。总书记由中央委员会全体会议选举，必须从中央政治局常委中产生。</p><p><b>谁监督？</b> 纪委履行党内监督职责，监委依法监察公职人员。收钱为企业谋利可能受到纪律处分和法律追究。</p><p><b>一局有多长？</b> 你从 33 岁开始担任市长，每回合过 2 年。如果顺利完成 16 个回合，你将在 65 岁退休。</p><p><b>怎样才能晋升？</b> 每两回合进行一次人事考察，最后一回合直接退休。市级岗位主要看经济表现，省级岗位更看重上级对你的信任，到了中央则更看重集体支持。兑现承诺、与各方合作都有助于建立信任。</p><p><b>中央会商怎么算票？</b> 每个常规方案起初都有 1 票，获得至少 2 票才能通过。方案对应的指标达到 55 分，可多得 1 票。邀请对应的协办人，还能再得 1 票。</p><p><b>升任后为什么还显示原来的城市？</b> 你在省级或中央任职后，游戏会继续追踪你最初任职的城市。你可以观察当地的就业、房价等变化，了解新政策在这座城市的试点效果。</p><p><small>游戏中你每次只扮演一个职务。年龄、任期、晋升顺序、晋升概率和会商规则均为游戏设定，不能据此推断现实制度。</small></p><p>经济代表产出与就业活力，二产包含工业和建筑业；三产主要是服务业。财政为负会拖累信任。房价两年涨幅超过 6% 会降低民意。</p><a href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2025/art_175349a7be7e4765a8bbe77b6d161232.html" target="_blank">宪法</a>　<a href="https://www.bjrd.gov.cn/xwzx/zydt/202210/t20221027_2845635.html" target="_blank">党章</a>`);
+}
+function journal() {
+  show("个人履历", s && s.log.length ? s.log.slice().reverse().map((x) => "<p>" + x + "</p><hr>").join("") : "尚未签发文件。");
+}
+function again() {
+  if (!s || confirm("重新选择起点？本局进度将消失。")) location.reload();
+}
+function page(h) {
+  let el = $("paper");
+  el.innerHTML = h;
+  el.classList.remove("arrive");
+  void el.offsetWidth;
+  el.classList.add("arrive");
+  if (innerWidth <= 960 && s) el.scrollIntoView(true);
+}
+const initial = players.map((x) => x.slice());
+function setup(i) {
+  sel = i;
+  let c = cities[i];
+  $("date").innerHTML = "<b>组织调任</b>第一站 · 地级市";
+  $("place").textContent = "待赴任";
+  $("board").innerHTML = "<b>拟任城市画像</b>" + picture(i) + '<div class="row"><b>人口 ' + c[2] + " 万</b><b>二产 " + c[3] + "%</b><b>三产 " + c[4] + '%</b></div><div class="note">' + ["产业链齐全，扩大生产容易，转型成本高。", "科研团队等待第一笔订单，产业方向未定。", "高校和服务业集中，留住毕业生是关键。", "小体量港城，外贸依赖大，财政空间有限。"][i] + "</div><small>模拟档案 · " + c[1] + "城市 · 地区生产总值 " + c[5] + " 亿元。城市与人物均为虚构，基础指标参考历史样本。</small>";
+  page('<div class="row meta">干部调任档案 <span class="red">新任市长</span></div><h2>你想从怎样的城市起步？</h2>' + person(0, "你今年 33 岁。选一种城市基础，我来分配岗位。接下来的 32 年，你会遇到产业风口、利益诱惑与人事变动。") + '<div class="choices">' + ["制造业强市|财力充足，工厂密集", "科创成长城|有技术储备，需要押注产业", "内陆大学城|人口众多，服务业发达", "沿海港口城|外贸活跃，规模较小"].map((x, j) => '<button class="choice ' + (j === i ? "selected" : "") + '" onclick="setup(' + j + ')"><i>' + ["甲", "乙", "丙", "丁"][j] + "</i><span><b>" + x.split("|")[0] + "</b><small>" + x.split("|")[1] + "</small></span></button>").join("") + '</div><button class="next" onclick="start()">接受任命 · 前往' + c[0] + '市 →</button><p class="mini">一局 16 次决策，约 8 分钟。可随时点入门课。</p>');
+}
+function start() {
+  let c = cities[sel];
+  s = { q: 0, r: 0, v: [48 + Math.round(c[5] / 3e3), c[7], c[6], 58, 47, 0, 48, 48, c[3], c[2]], log: [], bet: [], wins: 0, dirty: 0, history: [], city: c[0] };
+  world = Array.from({ length: 4 }, () => Math.floor(Math.random() * 4));
+  openFile();
+}
+const E = (who, title, story, lesson, ...opts) => ({ who, title, story, lesson, opts }), O = (name, hint, d, bet = -1) => ({ name, hint, d, bet });
+function file(q) {
+  let v = s.v, trust = v[4], near = v[6], biz = v[7], high = s.r >= 2, local = high ? "试点地区" : "本市";
+  switch (q) {
+    case 0:
+      return E(3, "第一笔产业基金投给谁？", "我把三份商业计划放在你桌上。三年后，哪条生产线还能活着？", "产业基金用公共资金吸引企业投资。投早有机会形成集群，也可能损失本金。", O("动力电池厂", "投入 22 亿 · 押注电动出行", [5, -22, 220, 0, 3, 0, 0, 8, 4], 0), O("晶圆与封装基地", "投入 27 亿 · 依赖设备与工程师", [4, -27, 320, 0, 5, 0, 0, 9, 4], 1), O("分散扶持本地小厂", "投入 8 亿 · 放弃单一赛道暴利", [6, -8, 90, 5, 2, 0, 0, 5, 1]));
+    case 1:
+      return E(1, "上级要一份增长承诺", "省里可以给钱，但承诺要兑现。下一轮考察前，我会回来对账。", "专项资金常带有目标和使用条件。这里的验收线只用于游戏。", O("签约冲刺经济活力 70", "到账 18 亿 · 第四回合验收", [2, 18, 170, 0, 10]), O("签约提升民意到 68", "到账 12 亿 · 第四回合验收", [0, 12, 0, 4, 7]), O("不签目标，开放夜市", "小微企业先受益", [5, 5, 170, 4, 0, 0, 0, 4, -2]));
+    case 2:
+    case 9:
+      return E(2, "邻港八号来谈跨市铁路", near >= 60 ? "上次合作愉快。这次我们可以多出一半建设费。" : "铁路把两座城连起来，谁能留下人才？我们想分一部分园区税收。", "地方之间既竞争税源，也共享基础设施。企业注册地与工人居住地可能不同。", O("共建通勤线", "投入 " + (near >= 60 ? 6 : 16) + " 亿 · 人口流入", [8, near >= 60 ? -6 : -16, 650, 5, 6, 0, 15, 4, 0, 4]), O("抢先低价供工业用地", "挖走邻市产线", [11, 4, 230, -4, -4, 0, -17, 8, 3]), O("提请上级协调税收分配", "稳住合作，减少短期收入", [3, -3, 0, 3, 12, 0, 8]));
+    case 3:
+    case 7:
+    case 12:
+      return E(3, "一场没有列入日程的晚宴", s.dirty ? "旧合同还在档案里。董事会想请您再帮一次忙。" : "我们希望绕过招标拿下工程。合同签完，给您家人一份“顾问费”。", "利益冲突需要回避。违规选择会留下记录，即使以后晋升也可能被追查。", O("拒绝并移交线索", "守住廉洁底线，企业关系降温", [0, 0, 0, 6, 7, 0, 0, -8]), O("回避表决，公开招标", "项目稍慢，恢复市场信心", [4, -4, 80, 4, 3, 0, 0, 6]), O("收下好处，指定承包商", "违规 · 加快投资，留下腐败记录", [13, 15, 450, -6, 4, 32, 0, 18, 2]));
+    case 4:
+    case 11:
+      return E(4, "新来的工人住在哪里？", "工人说工资追不上租金，业主又担心房价下跌。" + local + "需要一套可执行的方案。", "土地收入通常不能年年重复。扩大供给可能削弱房价，却能帮助家庭留下。", O("收购空置房改人才公寓", "财政支出 18 亿", [3, -18, -730, 14, 7, 0, 0, 3, 0, 5]), O("出售核心地块", "一次性收入 29 亿", [5, 29, 1100, -7, 2, 0, 0, 9, -3]), O("老街加装电梯、发展养老", "促进本地服务业", [3, -7, 100, 9, 5, 0, 0, 2, -3]));
+    case 5:
+    case 10:
+      return E(6, "第二条增长曲线", "上轮风口未必延续。选择一种可以在未来市场中生存的产业。", "产业路径依赖意味着早期投入会影响未来成本。相同方向加码也会放大风险。", O("算力芯片与先进封装", "投入 19 亿 · 技术周期风险", [5, -19, 170, 1, 8, 0, 0, 5, 3], 1), O("电网储能与电池回收", "投入 13 亿 · 能源价格风险", [5, -13, 90, 3, 6, 0, 2, 4, 2], 0), O("医疗器械与康养服务", "投入 10 亿 · 老龄化需求", [4, -10, 80, 7, 4, 0, 0, 5, -2], 2));
+    case 6:
+    case 13:
+      return E(1, high ? "跨区域试点交给谁？" : "上级调研组明天到", "上级希望有可推广的经验。基层担心调研只看样板街。", "向上负责与公共服务可能互相促进，也可能争用同一笔预算。", O("落实上级试点", "资源向重点项目倾斜", [4, -12, 50, -3, 17, 0, 0, 3]), O("公开困难，争取转移支付", trust >= 60 ? "信任足够，获得补助" : "支持不足，暂时自筹", [2, trust >= 60 ? 18 : -5, 0, 6, 5, 0, 3]), O("优先解决群众诉求", "暂缓试点，改善公共交通", [5, -9, -50, 13, -8, 0, 6]));
+    case 8:
+      return E(3, "龙头企业要搬迁", biz >= 60 ? "本地配套不错。只要政府支持技工培训，我们愿意留下。" : "董事会已拿到邻港八号的报价。没有配套资金，我们会迁走。", "企业的外部选择影响谈判。之前建立的信任决定培训方案能否留住产线。", O("出资联合办技校", biz >= 60 ? "留住企业，增加岗位" : "企业仍将外迁，培训保留", [biz >= 60 ? 12 : -7, -8, biz >= 60 ? 350 : -430, 4, 4, 0, 0, 8, biz >= 60 ? 3 : -3]), O("给予大额稳岗补贴", "立刻保住工业岗位", [8, -23, 230, 2, 6, 0, -4, 12, 3]), O("鼓励有序转移到邻港八号", "分享税收，腾出服务业空间", [-2, 11, -310, 1, 7, 0, 18, -5, -4]));
+    case 14:
+      return E(5, "旧账抽查与群众来信", s.dirty ? "已有企业账目和过去工程相互印证。交代问题也不保证免于追责。" : "专项检查将抽看重大合同。请决定如何配合。", "纪检监察与普通业务考核不同。游戏风险抽签不代表现实案件查办程序。", O("如实报告，主动配合", "有违规记录时仍有追责风险", [0, -4, 0, 4, 6, -8]), O("全面公开合同并复查", "投入审计力量，提升公众信任", [-2, -6, 0, 10, 3]), O("干预调查，庇护旧部", "严重违规 · 高落马风险", [3, 0, 0, -14, -8, 55, 0, 8]));
+    default:
+      return E(4, "留给下一届什么？", "最后一笔预算，是交给学校、工厂，还是留在账上？", "跨届项目的成本和收益可能由不同任期承担。", O("扶持县域医院和学校", "改善基本公共服务", [1, -14, -100, 15, 5, 0, 5]), O("建区域技术共享中心", "扩大产业协作", [9, -14, 230, 2, 8, 0, 10, 9, 2]), O("削减建设，偿还债务", "保留财政余地", [-3, 24, -150, -5, 11]));
+  }
+}
+const clip = (n, l = 0, h = 100) => Math.max(l, Math.min(h, n)), signed = (x) => (x > 0 ? "+" : "") + x;
+function add(d) {
+  d.forEach((n, i) => s.v[i] += n);
+  s.v = s.v.map((x, i) => i === 1 ? x : i === 2 ? Math.max(3e3, x) : i === 9 ? x : i === 8 ? clip(x, 12, 74) : clip(x));
+}
+function board() {
+  if (s.r) {
+    for (let i = 0; i < 3; i++) players[i + 1] = voice(i);
+    titles[4] = s.r >= 5 ? "集体支持" : "组织信任";
+    titles[6] = "区域协调";
+    titles[7] = "执行支持";
+  }
+  let v = s.v;
+  $("place").textContent = s.city + "市 · " + (s.r >= 2 ? "跟踪样本" : "任职地区");
+  $("date").innerHTML = "<b>" + roles[s.r] + "</b>" + (33 + s.q * 2) + " 岁　·　第 " + Math.min(16, s.q + 1) + " / 16 回合";
+  $("board").innerHTML = '<div class="row"><b>' + s.city + '市情</b><small>两年一回合</small></div><div class="progress">' + Array.from({ length: 16 }, (_, i) => '<i class="' + (i < s.q ? "on" : i === s.q ? "now" : "") + '"></i>').join("") + '</div><div class="grid">' + v.slice(0, 6).map((x, i) => '<div class="metric"><small>' + titles[i] + "</small><b>" + x.toLocaleString() + "</b></div>").join("") + "</div>";
+  let other = 100 - cities[sel][3] - cities[sel][4];
+  $("board").innerHTML += '<div class="row"><b>产业结构</b><small>人口 ' + v[9] + ' 万</small></div><div class="bar"><i style="background:#22645b;width:' + v[8] + '%"></i><i style="background:#c88a3c;width:' + (100 - v[8] - other) + '%"></i></div><div class="row industries"><span>二产 ' + v[8].toFixed(1) + "%</span>三产 " + (100 - v[8] - other).toFixed(1) + "%<span>一产 " + other.toFixed(1) + '%</span></div><div class="parties">' + [4, 6, 7].map((i, j) => '<button class="party" onclick="talk(' + j + ')">' + (s.r ? voice(j)[0] : ["上级", "邻市", "企业"][j]) + " <strong>" + v[i] + "</strong></button>").join("") + '</div><div class="note">已布局　' + (s.bet.map((x) => ["新能源", "芯片", "医养"][x]).join(" · ") || "尚未确定主业") + "<br>产业跃升 " + s.wins + " 次　·　" + (s.r < 2 ? "考察侧重经济表现" : "考察侧重组织信任") + "</div>";
+}
+const desks = [
+  null,
+  ["市委常委会", "主持市委工作，组织集体研究全市方向和干部队伍建设，政府负责具体执行。", "组织部长|市长|区委书记", [
+    "县区考核要不要取消招商排名|落后区县为赶排名重复上马项目。|保留产业指标并核查投资|引入就业和公共服务考核|委托组织部门试行分类评价",
+    "老工业区的转型方向|区委希望保住生产线，市政府提出转向总部经济。|优先建设先进制造集群|将转岗安置列为前提|提请市委全会研究五年规划",
+    "干部交流还是留任|连续三年出现基层人才流失，重点园区也在要人。|建议选派产业干部到园区|优先充实薄弱街道|按程序启动跨区交流考察"
+  ]],
+  ["省政府分管专题会", "你分管工业和科技。协调厅局、提出方案，重大事项报省政府集体研究。", "工信厅长|分管副秘书长|产业联盟代表", [
+    "两市争建晶圆厂|两份可研报告都假设能拿到同一批订单。|建议集中建设一条中试线|组织两市共享实验设备|提请省政府复核产能",
+    "全省工业限电预警|电网要求一周内交出错峰方案。|保障关键供应链连续生产|补助中小厂错峰转产|联同能源部门拟定统一预案",
+    "设备更新资金如何分配|大企业能垫资，小厂却付不起首款。|推荐龙头企业示范名单|建议设立小厂共用设备库|上报分阶段验收办法"
+  ]],
+  ["省政府常务会议", "主持省政府工作。协调全省预算、民生与应急，预算调整按法定程序报批。", "财政厅长|市长代表|应急厅长", [
+    "洪峰将在三天后抵达|上游工业园和下游居民区同时请求援助。|先保关键物流与供电|优先转移安置受灾居民|启动跨市应急联动",
+    "省级预算调整草案|县级医院和省级交通项目同时申请追加资金。|优先打通跨市物流瓶颈|提高县域基本医疗保障|压减项目并依法提交调整草案",
+    "人口流入城市学位告急|流出地有空教室，流入地租不到校舍。|在就业新区配建学校|让教育补助随学生转移|建立全省跨市结算机制"
+  ]],
+  ["省委常委会", "主持省委工作，协调区域战略、组织建设和监督责任。重大问题集体讨论。", "省委组织部长|省长|巡视组负责人", [
+    "沿海和山区的干部评价|沿海产值增长快，山区保护水源却排名垫底。|突出产业升级实绩|把生态和民生纳入分类评价|组织跨地区实绩核验",
+    "巡视发现重复建设|三个地区的园区都存在虚报入驻率问题。|统筹整合闲置产能|听取工人和群众意见后整改|部署专项整改并督促问责",
+    "区域战略交接|省会吸走了大量县域青年，周边地市要求调整布局。|支持省会建设创新中心|推动县域公共服务均等化|提请全会研究多中心战略"
+  ]],
+  ["中央政治局专题讨论", "模拟承担专题调研任务的委员。提出政策建议，不能以个人名义替代集体决定。", "调研组长|部委负责人|省级代表", [
+    "关键技术供应受限|多省申报相似的芯片攻关计划。|建议集中攻克核心设备|支持开放共享科研设施|建议统一评估重复投入",
+    "跨省市场壁垒|地方保护使外地企业难以参加采购。|建议打通跨省物流市场|组织中小企业意见听证|提交统一市场规则建议",
+    "出口订单转移|制造业省份担心产业链外迁。|建议支持企业开拓新市场|推动跨省技能培训|向集体会议提交风险清单"
+  ]],
+  ["中央政治局常委会", "常委会在政治局闭会期间行使政治局职权。你参与集体协商，统筹不同领域。", "财经工作负责人|国务院有关负责人|中央部门负责人", [
+    "地方债务与公共服务|多个地区反馈，短期偿债正在挤压基层支出。|研议盘活公共资产|优先保障基层基本运转|协调分级化债与监督",
+    "人工智能冲击就业|自动化提升生产效率，转岗培训跟不上。|支持关键技术规模应用|推动全国转岗保障|统筹技术安全评估",
+    "跨区域能源紧张|寒潮与外部供应波动叠加，多个部门意见不一。|优先维护重点生产网络|优先保障居民供暖|协调全国储备调度机制"
+  ]],
+  ["中央政治局会议", "总书记负责召集中央政治局会议和常委会会议，主持中央书记处工作。选择议程和协调方式，重大事项仍须集体研究。", "中央书记处成员|国务院负责同志|地方党委代表", [
+    "下一阶段发展战略|国际技术竞争加剧，各地重复投资与青年就业压力同时上升。|召集会议研究创新体系|把就业与社会保障列为重点|组织起草全会建议并征求意见",
+    "跨地区重大风险|多个省份同时报告供应中断，部门研判分歧很大。|召集会议研判产业安全|突出基本民生保障|协调党政部门建立联合响应",
+    "如何评价改革成效|地方普遍报喜，基层回访却显示执行成本上升。|推动改革试点扩大|组织基层回访与反馈|主持研究督查纠偏机制"
+  ]]
+];
+const people = ["代号08 代号09 代号10", "代号11 代号12 代号13", "代号14 代号15 代号16", "代号17 代号18 代号19", "代号20 代号21 代号22", "代号23 代号24 代号25", "代号26 代号27 代号28"];
+let consult = -1, shock = "", slot = 0;
+function dispatch() {
+  var _a, _b;
+  consult = -1;
+  shock = "";
+  let r = s.r;
+  slot = s.q;
+  let z;
+  if (!r) z = file(s.q);
+  else {
+    let a = desks[r];
+    (_a = s.pack) != null ? _a : s.pack = {};
+    if (!((_b = s.pack[r]) == null ? void 0 : _b.length)) s.pack[r] = [0, 1, 2].sort(() => Math.random() - 0.5);
+    slot = s.pack[r].pop();
+    let [title, story, ...opts] = a[3][slot].split("|");
+    z = E(1 + slot, title, story, a[1], O(opts[0], "发展优先 · 占用财政空间", [10, -12, 350, -2, 3, 0, -2, 8, 2, 2]), O(opts[1], "民生优先 · 扩大公共投入", [3, -10, -200, 11, 4, 0, 6, -2, -1, 3]), O(opts[2], "协调优先 · 争取组织支持", [2, 4, 0, 1, 12, 0, 8, -1]));
+    if ([3, 7, 12].includes(s.q) || Math.random() < 0.14) z.opts.push(O(["", "为亲属干预市属企业人事", "为关联厂商干预补贴评审", "向亲友泄露省级项目底价", "干预巡视为旧部说情", "收受利益为特定集团游说", "干预重大项目审查", "包庇违规干部"][r], "违纪违规 · 短期关系收益，可能被查处", [7, 10, 0, -9, 5, 38, 1, 13]));
+  }
+  if (s.q && Math.random() < 0.54) {
+    let ix = Math.floor(Math.random() * 4);
+    shock = ["外需锐减 · 发展方案收益减半", "寒潮来袭 · 民生方案额外增加 5 点民意", "财税调整 · 协调方案追加 10 亿", "人才回流 · 发展方案增加 6 万人口"][ix];
+    if (ix === 0) z.opts[0].d[0] *= 0.5;
+    else {
+      let d = z.opts[ix === 1 ? 1 : ix === 2 ? 2 : 0].d;
+      while (d.length < 10) d.push(0);
+      d[[0, 3, 1, 9][ix]] += [0, 5, 10, 6][ix];
+    }
+  }
+  return z;
+}
+function voice(i) {
+  if (!s.r) return players[i + 1];
+  return [people[s.r - 1].split(" ")[i], desks[s.r][2].split("|")[i]];
+}
+function talk(i) {
+  let [name, role] = voice(i);
+  if (phase !== "file") {
+    show(role, name + " · 下一份文件到达后可征询意见。");
+    return;
+  }
+  let k = s.r ? i : (s.q + i) % 3, rel = s.v[[4, 6, 7][i]], line = rel >= 60 ? "我会协调资源推动落实。" : "如果采用我的意见，我愿意帮忙。";
+  show(role, person(i + 1, "我支持“" + now.opts[k].name + "”。" + line) + "<p>采纳可增加 " + (rel >= 60 ? 6 : 3) + " 点" + titles[[4, 6, 7][i]] + "。每轮只能邀请一位协办。</p>" + (consult < 0 ? '<button class="next" onclick="invite(' + i + ')">请' + name + "协办</button>" : "本轮已邀请 " + voice(consult)[0]));
+}
+function invite(i) {
+  consult = i;
+  $("dialog").close();
+  paint();
+}
+function rule(i) {
+  if (s.r < 2 || i === 3) return "";
+  if (s.r === 2) return i === 2 ? "报省政府集体研究" : consult === i ? "厅局联签" : "缺少联签，效果减半";
+  if (s.r === 3) return s.v[1] + now.opts[i].d[1] < 0 ? "触发财政问责" : "预算可覆盖";
+  if (s.r === 4) return consult === i ? "形成跨部门共识" : "需追加督查成本";
+  let n = 1 + (consult === i ? 1 : 0) + (s.v[[7, 6, 4][i]] >= 55 ? 1 : 0);
+  return n >= 2 ? "模拟会商支持 " + n + "/3" : "支持不足，退回再议";
+}
+function paint() {
+  let r = s.r;
+  page('<div class="row meta">第 ' + (s.q + 1) + " 号 · " + (r ? desks[r][0] : "市政府常务会议") + '<b class="red">' + roles[r] + "</b></div><h2>" + now.title + "</h2>" + person(now.who, now.story) + (shock ? '<div class="note">' + shock + "</div>" : "") + '<div class="fact">' + now.lesson + '</div><small>会前磋商 · 点击人物听取意见</small><div class="parties">' + [0, 1, 2].map((i) => '<button class="party" onclick="talk(' + i + ')">' + voice(i)[0] + (consult === i ? " ✓" : "") + "<br><small>" + voice(i)[1] + "</small></button>").join("") + '</div><div class="choices">' + now.opts.map((o, i) => '<button class="choice" onclick="decide(' + i + ')"><i>' + ["甲", "乙", "丙", "丁"][i] + "</i><span><b>" + o.name + "</b><small>" + o.hint + "　" + rule(i) + "</small></span></button>").join("") + "</div>");
+}
+function openFile() {
+  phase = "file";
+  board();
+  now = dispatch();
+  paint();
+}
+function decide(i) {
+  if (phase !== "file") return;
+  phase = "receipt";
+  let o = now.opts[i], v0 = s.v.slice(), old = roles[s.r], q = ++s.q, age = 33 + q * 2, news = [], pic = now.who % 4;
+  record(i);
+  let mode = rule(i);
+  if (mode.includes("退回")) {
+    add([0, 0, 0, -2, -5]);
+    news.push("集体会商未形成共识，方案暂缓，未产生政策收益。");
+  } else if (mode.includes("减半")) {
+    add(o.d.map((n) => Math.round(n / 2)));
+    news.push("没有获得联签，部分地区暂缓执行。");
+  } else {
+    add(o.d);
+    if (mode.includes("督查")) add([0, -5, 0, 0, -2]);
+    if (mode.includes("问责")) add([0, 0, 0, -3, -7]);
+  }
+  if (shock) news.push(shock);
+  if (consult >= 0) {
+    let k = s.r ? consult : (q - 1 + consult) % 3, id = [4, 6, 7][consult], delta = i === k ? s.v[id] >= 60 ? 6 : 3 : -2;
+    s.v[id] = clip(s.v[id] + delta);
+    news.push(voice(consult)[0] + (i === k ? "协调落实，" : "意见未被采纳，") + titles[id] + signed(delta));
+  }
+  if (o.bet >= 0) s.bet.push(o.bet);
+  else if (!mode.includes("退回") && s.r && i === 0 && [2, 5, 7].includes(s.r)) s.bet.push(1);
+  if (o.d[5] > 0) s.dirty++;
+  if (q === 2) s.goal = i;
+  if ([3, 7, 11, 14].includes(q)) {
+    let k = world[[3, 7, 11, 14].indexOf(q)], n = s.bet.filter((x) => x === k).length;
+    pic = [0, 1, 2, 3][k];
+    news.push(["油价突涨，全球集中采购动力电池", "算力需求激增，芯片订单爆发", "老龄化提速，医养设备需求激增", "全球贸易收缩，工业订单骤减"][k]);
+    if (k === 3) {
+      add([-Math.round(s.v[8] / 4) - (sel === 3 ? 6 : 0), -10, -700, -4, -2, 0, 0, -5, -3, -2]);
+      news.push("出口型地区受冲击，企业削减用工。");
+    } else if (n) {
+      s.wins++;
+      let boom = 18 + n * 6 + (sel === 1 ? 5 : 0);
+      add([boom, 25 * n, 1750 * n, 8, 12, 0, 3, 14, k === 2 ? -5 : 5, 16 * n]);
+      news.push("前期布局抢到大单！财政新增 " + 25 * n + " 亿，人口流入，房价快速上升。");
+    } else {
+      add([-3, -4, -180, -2, 0, 0, 4, 0, 0, -3]);
+      news.push("邻港八号抢到旗舰项目，本市人才外流。");
+    }
+  }
+  if (q === 4 && s.goal !== 2) {
+    let ok = s.goal === 0 ? s.v[0] >= 70 : s.v[3] >= 68;
+    add(ok ? [3, 8, 0, 3, 9] : [-3, -20, 0, -4, -15]);
+    news.push(ok ? "专项验收通过，追加 8 亿。" : "未达承诺，追回资金并扣减补助共 20 亿。");
+  }
+  let v = s.v;
+  add([0, Math.round((v[0] - 48) / 5), Math.round((v[0] - 60) * 5), 0, 0, 0, 0, 0, 0, Math.round((v[0] - 55) / 15)]);
+  if (s.v[1] < 0) {
+    add([-5, -3, 0, -5, -8]);
+    news.push("财政赤字挤压公共服务，省里要求整改。");
+  }
+  if (s.v[2] > v0[2] * 1.06) {
+    add([0, 0, 0, -7]);
+    news.push("房价涨幅超过 6%，居民住房负担加重。");
+  }
+  let fallen = s.dirty > 0 && Math.random() < s.v[5] / 100 * (q === 16 ? 1 : q === 15 ? 0.85 : 0.26), prom = "";
+  if (fallen) {
+    prom = "纪检监察机关查实违纪违法问题。你被免职并接受进一步调查。";
+    pic = 2;
+  } else if (q % 2 === 0 && q < 16 && s.r < 7) {
+    let [e, b, h, m, t, r] = s.v, prob = Math.round(clip((s.r < 2 ? 0.72 * e + 0.18 * m + 0.1 * t : 0.72 * t + 0.18 * e + 0.1 * m) - s.r * 4 - r * 0.4 - (b < 0 ? 15 : 0), 4, 95)), roll = Math.floor(Math.random() * 100) + 1, up = roll <= prob;
+    if (up) {
+      s.r++;
+      add([0, 0, 0, 0, -9]);
+    }
+    prom = "模拟考察 · " + (s.r <= 1 || old === "市委书记" ? "经济主导" : "信任主导") + "　机会 " + prob + "%，抽签 " + roll + "。" + (up ? s.r === 7 ? "经模拟中央全会选举，成为总书记。" : "进入新岗位：" + roles[s.r] + "。新团队需要重新建立信任。" : "本轮留任，继续积累表现。");
+  }
+  if (q === 16 && !fallen && s.r === 7) prom += " 任期届满。";
+  s.log.push(old + " · " + now.title + "<br>" + age + " 岁 · " + old + "｜" + o.name + "<br>" + news.join(" ") + " " + prom);
+  s.history.push(i);
+  s.end = fallen ? "落马" : q === 16 ? "退休" : "";
+  board();
+  page('<div class="row meta">' + age + ' 岁　·　执行回执 <span class="stamp">' + (fallen ? "问责" : news.length ? "快讯" : "已办结") + "</span></div>" + picture(pic) + "<h2>" + (news.shift() || o.name) + "</h2>" + news.map((x) => "<p>" + x + "</p>").join("") + '<div class="tags">' + s.v.map((x, j) => {
+    let y = Math.round((x - v0[j]) * 100) / 100;
+    return y ? "<span>" + titles[j].split(" ·")[0] + " " + signed(y) + "</span>" : "";
+  }).join("") + "</div>" + (prom ? person(fallen ? 5 : 0, prom) : '<div class="fact">本次批示已记入履历。下一次人事考察将在两年后进行。</div>') + '<button class="next" onclick="advance()">' + (s.end ? "查看职业生涯结局" : "时间推进 · 拆阅下一份公文") + "</button>");
+}
+function advance() {
+  if (phase !== "receipt") return;
+  if (!s.end) return openFile();
+  phase = "end";
+  let failed = s.end === "落马";
+  page('<div class="letter">个人任职档案 · 封卷</div>' + person(failed ? 5 : 0, failed ? "曾经的项目经不起审查。经济成绩无法抵消违纪违法责任。" : "你的任期结束了。城市还会继续生长。") + "<h2>" + (33 + 2 * s.q) + " 岁 · " + roles[s.r] + (failed ? "任上落马" : "任满退休") + "</h2><p>从" + s.city + "市长出发，历经 " + s.q * 2 + " 年，晋升 " + s.r + " 次，抓住 " + s.wins + ' 次产业机遇。</p><div class="note">挂牌价 ' + cities[sel][6] + " → " + s.v[2] + " 元/㎡<br>人口 " + cities[sel][2] + " → " + s.v[9] + " 万人<br>民意 58 → " + s.v[3] + "　财政余额 " + s.v[1] + " 亿</div><p>" + (s.wins >= 2 ? "你任内的产业集群让城市跻身游戏中的一线梯队。" : "这座城市仍在寻找下一轮增长动力。") + '</p><button class="next" onclick="journal()">翻阅完整履历</button><button class="next" onclick="location.reload()">重新选择城市</button>');
+}
+function record() {
+}
+scene();
+setup(1);
+</script></body></html>
