@@ -57,9 +57,9 @@ footer{flex-wrap:wrap}footer button,dialog button{min-height:44px}#paper{scroll-
 <button class="go" onclick="$('quote').hidden=true;$('formCard').hidden=false;window.scrollTo(0,0)">开启你的仕途　→</button></div></section>
 <section id="formCard" hidden><small>仕途　·　序章</small><h2>你会怎样做决定？</h2>
 <p>四十年，二十次选择。故事结束时，回看你为谁争取了什么。</p>
-<label>你的年龄段<select id="band"><option>不透露</option><option>未满18岁</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55–64</option><option>65岁以上</option></select></label>
-<label>你的性别<select id="gender"><option>不透露</option><option>女</option><option>男</option><option>其他</option></select></label>
-<button class="go" onclick="enterGame()">开启你的仕途　→</button><br>
+<p>这是面向成年人的游戏行为研究。开局后，每次批示、协办选择、情境和结果会按随机局号上传，保留至你撤回。无需填写个人资料，研究库默认不保存 IP。</p>
+<p>点击下方按钮即确认已满 18 岁并同意记录。可从「隐私说明 → 六、保存与安全」撤回并删除本局。</p>
+<button class="go" id="join" onclick="agree()">同意并开启你的仕途　→</button><br><span id="notice" role="status"></span>
 <button onclick="policy()">隐私说明</button></section></div>
 <header><svg width="42" height="42" viewBox="0 0 44 44" fill="none" stroke="#a44423" stroke-width="2" stroke-linecap="round"><path d="M3 15Q16 16 22 4Q28 16 41 15L37 19H7ZM10 20V30M34 20V30M3 29Q22 34 41 29L38 34H6ZM10 35V41M34 35V41M17 20V30M27 20V30"/></svg><h1>仕途</h1><small>一街起步 · 一生抉择</small><button class="push" onclick="school()">入门课</button><button onclick="journal()">履历</button><button onclick="again()">重开</button></header>
 <main><aside><div class="city"><svg viewBox="0 0 600 218" id="scene"></svg><div class="date" id="date"></div><small id="place"></small></div><div id="board" class="dashboard"></div></aside><article id="paper" class="paper"></article></main>
@@ -128,6 +128,7 @@ function setup(i) {
   page('<div class="row meta">干部调任档案 <span class="red">街道新人</span></div><h2>你想从怎样的城市起步？</h2>' + person(0, "你今年 25 岁。选一种城市基础，我来分配岗位。接下来的 40 年，你会遇到产业风口、利益诱惑与人事变动。") + '<div class="choices">' + ["制造业强市|财力充足，工厂密集", "科创成长城|有技术储备，需要押注产业", "内陆大学城|人口众多，服务业发达", "沿海港口城|外贸活跃，规模较小"].map((x, j) => '<button class="choice ' + (j === i ? "selected" : "") + '" onclick="setup(' + j + ')"><i>' + ["甲", "乙", "丙", "丁"][j] + "</i><span><b>" + x.split("|")[0] + "</b><small>" + x.split("|")[1] + "</small></span></button>").join("") + '</div><button class="next" onclick="start()">接受任命 · 前往' + c[0] + '市 </button><p class="mini">一局最多 20 次决策。可随时点入门课。</p>');
 }
 function start() {
+  if(!token)return;
   let c = cities[sel];
   s = { q: 0, r: -2, town:0, v: [48 + Math.round(c[5] / 3e3), c[7], c[6], 58, 47, 0, 48, 48, c[3], c[2]], log: [], bet: [], wins: 0, dirty: 0, history: [], city: c[0] };
   world = Array.from({ length: 4 }, () => Math.floor(Math.random() * 4));
@@ -302,6 +303,7 @@ function openFile() {
   paint();
 }
 function decide(i) {
+  if(!token||pending.size)return;
   if (phase !== "file") return;
   phase = "receipt";
   let o = now.opts[i], v0 = s.v.slice(), old = roles[s.r], q = ++s.q, age = 25 + q * 2, news = [], pic = now.who % 4;
@@ -381,9 +383,11 @@ function decide(i) {
   page('<div class="row meta">' + age + ' 岁　·　执行回执 <span class="stamp">' + (fallen ? "问责" : news.length ? "快讯" : "已办结") + "</span></div>" + picture(sel) + "<h2>" + (news.shift() || o.name) + "</h2>" + news.map((x) => "<p>" + x + "</p>").join("") + '<div class="tags">' + s.v.map((x, j) => {
     let y = Math.round((x - v0[j]) * 100) / 100;
     return y ? "<span>" + titles[j].split(" ·")[0] + " " + signed(y) + "</span>" : "";
-  }).join("") + "</div>" + (prom ? person(fallen ? 5 : 0, prom) : '<div class="fact">本次批示已记入履历。下一次人事考察将在两年后进行。</div>') + '<button class="next" onclick="advance()">' + (s.end ? "查看职业生涯结局" : "时间推进 · 拆阅下一份公文") + "</button>");
+  }).join("") + "</div>" + (prom ? person(fallen ? 5 : 0, prom) : '<div class="fact">本次批示已记入履历。下一次人事考察将在两年后进行。</div>') + '<button id="move" data-next="' + (s.end ? "查看职业生涯结局" : "时间推进 · 拆阅下一份公文") + '" class="next" onclick="advance()">' + (s.end ? "查看职业生涯结局" : "时间推进 · 拆阅下一份公文") + "</button>");
 }
 function advance() {
+  if(!token)return;
+  if(pending.size){syncEvents();syncLabel();return}
   if (phase !== "receipt") return;
   if (!s.end) return openFile();
   phase = "end";
@@ -392,16 +396,18 @@ function advance() {
 }
 const pending=new Map();
 if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("beforeunload",function(e){if(token&&pending.size){e.preventDefault();e.returnValue=""}});
-function syncLabel(){const n=$("pendingCount");if(n)n.textContent=pending.size?"尚有 "+pending.size+" 条批示待确认。":"";
+let sending=false;
+function syncLabel(){const move=$("move");if(move){move.disabled=sending;move.textContent=!pending.size?move.dataset.next:sending?"正在提交批示…":"未确认，点击重试"}
+const n=$("pendingCount");if(n)n.textContent=pending.size?"尚有 "+pending.size+" 条批示待确认。":"";
 
 }
-function syncEvents(){
+function syncEvents(){if(sending||!pending.size)return;sending=true;syncLabel();
  chain=chain.then(async()=>{
   for(const [key,event] of pending){
    if(!token||token!==event.token)continue;
    try{await post(event);pending.delete(key)}catch{break}
   }
-  syncLabel()
+  sending=false;syncLabel()
  })
 }
 if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("online",syncEvents);
@@ -414,27 +420,26 @@ function privacy() {
   const ip='<p><label><input id="ipOpt" type="checkbox" '+(token&&ipConsent?'checked ':'')+(token?'onchange="changeIP(this.checked)"':'')+'> 允许保存完整 IP，用于分析重复参与（可选）</label></p>';
   const remove=`<details><summary>删除以前的记录</summary><p>输入以前保存的撤回码或删除码。</p><form onsubmit="event.preventDefault();forget($('oldCode').value.trim())"><input id="oldCode" maxlength="48" aria-label="撤回码" autocomplete="off" required><button>确认删除</button></form></details>`;
   if(token){
-    show("自愿参与研究或撤回",ip+`<p>取消勾选仅停止后续 IP 收集。删除本局会同时移除已有在线决策和 IP。</p><p id="pendingCount"></p><details><summary>查看撤回码</summary><p style="overflow-wrap:anywhere;user-select:all">${token}</p><button onclick="copyKey()">复制撤回码</button></details><button onclick="forget(token)">停止并删除本局</button>`+remove);
+    show("管理授权或撤回",ip+`<p>取消勾选仅停止后续 IP 收集。删除本局会同时移除已有在线决策和 IP。</p><p id="pendingCount"></p><details><summary>查看撤回码</summary><p style="overflow-wrap:anywhere;user-select:all">${token}</p><button onclick="copyKey()">复制撤回码</button></details><button onclick="forget(token)">停止并删除本局</button>`+remove);
     syncLabel();return;
   }
-  show("自愿参与研究或撤回",`<p>任何年龄都可以玩。仅限成年人自愿分享所填年龄段、性别、后续批示和结果，用于游戏行为研究。记录长期保存至撤回。</p><label><input id="studyOpt" type="checkbox" onchange="$('enableStudy').disabled=!this.checked"> 我同意分享本局后续决策</label>`+ip+'<button id="enableStudy" disabled onclick="agree()">保存选择</button>'+remove);
+  show("管理记录",remove);
 }
 function changeIP(allowed){
  ipConsent=allowed;
  if(!allowed)for(const event of pending.values())event.ipConsent=false;
 }
 async function agree() {
-  if (!window.crypto || !window.crypto.getRandomValues || !window.fetch) return alert("此浏览器不支持研究记录，游戏仍可正常进行。");
-  if(!$("studyOpt").checked)return;if(!$("intro").hidden)readDemo();if(demo.age==="未满18岁")return alert("未满 18 岁可直接游玩，不上传研究数据。");if(token || agree.busy)return; agree.busy=true; const opt=$("ipOpt").checked===true;
-  let t = Array.from(crypto.getRandomValues(new Uint8Array(24)), (b) => b.toString(16).padStart(2, "0")).join("");
-  try {
-    await post({ token: t, consent: 5 });
-    ipConsent=opt; token = t;
-
-    if($("dialog").open)$("dialog").close();if(!$("intro").hidden)enterGame();
-  } catch (e) {
-    alert("未开启记录，仍可继续游戏。");
-  } finally {agree.busy=false}
+  if (!window.crypto || !window.crypto.getRandomValues || !window.fetch) return alert("当前浏览器无法连接记录服务，请换用新版浏览器。");
+  if(token||agree.busy)return;
+  agree.busy=true;$("join").disabled=true;$("notice").textContent="正在连接…";
+  try{
+    const t=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,"0")).join("");
+    await post({token:t,consent:5});
+    token=t;ipConsent=false;
+    if($("dialog").open)$("dialog").close();enterGame()
+  }catch(e){$("notice").textContent="无法连接记录服务，尚未开局。请稍后重试。"}
+  finally{agree.busy=false;$("join").disabled=false}
 }
 async function post(data) {
   for(let attempt=0;attempt<3;attempt++){
@@ -457,7 +462,7 @@ function record(i, before, rank, news) {
 async function forget(t) {
   if (!t) return;
   if (!/^[a-f0-9]{48}$/.test(t)) return alert("删除码无效");
-  if (token === t){token="";pending.clear();ipConsent=false}
+  const current=token===t;if (current){token="";pending.clear();ipConsent=false}
   $("dialog").close();
   await chain;
   try {
@@ -465,7 +470,7 @@ async function forget(t) {
     alert("删除请求已完成");
   } catch (e) {
     prompt("删除未成功，请复制此码稍后重试", t);
-  }
+  }finally{if(current)location.reload()}
 
 }
 roles[-2]="街道办事员";roles[-1]="副区长";
@@ -485,9 +490,7 @@ const county=[
 "城区的旧码头|货运量骤降，码头面临转型。|招募冷链企业|开放滨水步道|公开征集改造方案",
 "邻区来了一封信|一条断头路跨越两个区，接通后会增加车流。|先通货运|先通公交|联合评估噪音"];
 let demo={age:"不透露",gender:"不透露"};
-function readDemo(){demo={age:$("band").value,gender:$("gender").value}}
-function beginStudy(){readDemo();privacy()}
-function enterGame(){readDemo();$("intro").hidden=true;window.scrollTo(0,0)}
+function enterGame(){if(!token)return;$("intro").hidden=true;window.scrollTo(0,0)}
 function zoomText(b){const big=document.body.classList.toggle("large");b.textContent=big?"标准 A−":"大字 A＋";b.setAttribute("aria-pressed",big)}
 function profile(){let a=s.style;if(a.filter(x=>x===Math.max(...a)).length!==1)return "你在不同目标间寻找平衡";return ["你常为发展争取空间","你常把居民的处境放在前面","你常先争取各方支持"][a.indexOf(Math.max(...a))]}
 function poster(){
@@ -506,7 +509,7 @@ function poster(){
  const url=c.toDataURL("image/png");
  show("保存结果",'<a download="仕途手记.png" href="'+url+'">下载 PNG 图片</a><p>手机也可长按图片保存。</p><img style="width:100%" alt="职业生涯手记" src="'+url+'">')
 }
-function policy(){const content="<h3>一、适用范围</h3><p>本说明适用于《仕途》绘本版。免登录，游戏结局在浏览器内生成，不参加研究也能看完整结果。</p><h3>二、你可以选择</h3><p>年龄段与性别可不填。仅成年人主动同意后，才向研究后台发送本局后续数据。未满 18 岁可直接游玩，不上传研究数据。完整 IP 另行选择。</p><h3>三、记录内容</h3><p>包括随机局次、入口、所填年龄段和性别、城市、角色、回合、议题、协办人、备选项、选择、事件、时间和变化前后的指标及结局。不会主动索取真实姓名、微信 ID 或通讯录。同局数据可关联，不能保证完全匿名。</p><h3>四、用途</h3><p>用于分析游戏中的选择和关卡偏好。自愿提供的 IP 仅用于考察重复参与，可能关联个人，也可能是共用网络地址。</p><h3>五、查看和披露</h3><p>仅站点所有者通过独立账号查看和导出研究库。IP 单独导出。研究记录不发布在公开仓库。托管服务会处理网络连接，依法可能需要提供相关信息。</p><h3>六、保存与安全</h3><p>GitHub Pages、Sites 与 Cloudflare 提供网络服务，处理可能跨境。新版授权的记录（包括另行同意的 IP）不自动过期，保留至撤回。旧版按原约定保留 30 天。站点所有者可将不含 IP 的决策表加密备份到 GitHub 私有仓库。导出副本不会自动同步删除。</p><p>请私下保留撤回码，勿公开发送。网络可能中断，提交不一定成功。刷新丢失游戏进度，不会撤回已发送的记录。</p><button onclick='privacy()'>自愿参与研究或撤回</button><h3>七、你的权利</h3><p>展开「六、保存与安全」管理授权或凭撤回码删除。需要核对、更正、删除导出副本或反馈未成年人问题，请私下联系运营方。</p><h3>八、变更</h3><p>如果收集范围或用途发生实质变化，应重新征求同意。</p><h3>九、联系方式</h3><p>请通过游戏分享者私下联系运营方。不要在公开讨论区留下个人信息。</p>";show("仕途 · 隐私协议",'<p>无需登录，默认不上传决策。参加研究后，可随时凭撤回码删除在线记录。</p>'+content.replace(/<h3>(.*?)<\/h3>(.*?)(?=<h3>|$)/g,"<details><summary>$1</summary>$2</details>"))}
+function policy(){const content="<h3>一、适用范围</h3><p>本说明适用于《仕途》绘本版。网页版为成人研究体验。点击同意开局后逐回合上传，确认后继续。</p><h3>二、你可以选择</h3><p>不同意可关闭页面，不上传决策。开局后仍可撤回。完整 IP 另行选择。</p><h3>三、记录内容</h3><p>包括随机局次、入口、城市、角色、回合、议题、协办人、备选项、选择、事件、时间和变化前后的指标及结局。不会主动索取真实姓名、微信 ID 或通讯录。同局数据可关联，不能保证完全匿名。</p><h3>四、用途</h3><p>用于分析游戏中的选择和关卡偏好。自愿提供的 IP 仅用于考察重复参与，可能关联个人，也可能是共用网络地址。</p><h3>五、查看和披露</h3><p>仅站点所有者通过独立账号查看和导出研究库。IP 单独导出。研究记录不发布在公开仓库。托管服务会处理网络连接，依法可能需要提供相关信息。</p><h3>六、保存与安全</h3><p>GitHub Pages、Sites 与 Cloudflare 提供网络服务，处理可能跨境。新版授权的记录（包括另行同意的 IP）不自动过期，保留至撤回。旧版按原约定保留 30 天。站点所有者可将不含 IP 的决策表加密备份到 GitHub 私有仓库。导出副本不会自动同步删除。</p><p>请私下保留撤回码，勿公开发送。网络可能中断，提交不一定成功。刷新丢失游戏进度，不会撤回已发送的记录。</p><button onclick='privacy()'>管理授权或撤回</button><h3>七、你的权利</h3><p>展开「六、保存与安全」管理授权或凭撤回码删除。需要核对、更正、删除导出副本或反馈未成年人问题，请私下联系运营方。</p><h3>八、变更</h3><p>如果收集范围或用途发生实质变化，应重新征求同意。</p><h3>九、联系方式</h3><p>请通过游戏分享者私下联系运营方。不要在公开讨论区留下个人信息。</p>";show("仕途 · 隐私协议",'<p>无需登录。开局后逐回合上传决策，可随时撤回并删除在线记录。</p>'+content.replace(/<h3>(.*?)<\/h3>(.*?)(?=<h3>|$)/g,"<details><summary>$1</summary>$2</details>"))}
 
 if(typeof getComputedStyle==="function"){const a=document.createElement("span");a.className="roleArt";document.body.append(a);$("rankSheet").src=getComputedStyle(a).backgroundImage.slice(4,-1).replace(/["']/g,"");a.remove()}
 scene();
