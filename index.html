@@ -57,7 +57,9 @@ footer{flex-wrap:wrap}footer button,dialog button{min-height:44px}#paper{scroll-
 <button class="go" onclick="$('quote').hidden=true;$('formCard').hidden=false;window.scrollTo(0,0)">开启你的仕途　→</button></div></section>
 <section id="formCard" hidden><small>仕途　·　序章</small><h2>你会怎样做决定？</h2>
 <p>四十年，二十次选择。故事结束时，回看你为谁争取了什么。</p>
-<p>这是面向成年人的游戏行为研究。开局后，每次批示、协办选择、情境和结果会按随机局号上传，保留至你撤回。无需填写个人资料，研究库默认不保存 IP。</p>
+<label>你的年龄段<select required id="band"><option value="">请选择</option><option>18–24</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55–64</option><option>65岁以上</option></select></label>
+<label>你的性别<select required id="gender"><option value="">请选择</option><option>女</option><option>男</option><option>其他</option></select></label>
+<p>这是面向成年人的游戏行为研究。开局后，你的年龄段、性别、每次批示、协办选择、情境和结果会按随机局号上传，保留至你撤回。两项均为必填。</p>
 <p>点击下方按钮即确认已满 18 岁并同意记录。可从「隐私说明 → 六、保存与安全」撤回并删除本局。</p>
 <button class="go" id="join" onclick="agree()">同意并开启你的仕途　→</button><br><span id="notice" role="status"></span>
 <button onclick="policy()">隐私说明</button></section></div>
@@ -411,35 +413,32 @@ function syncEvents(){if(sending||!pending.size)return;sending=true;syncLabel();
  })
 }
 if(typeof window!=="undefined"&&window.addEventListener)window.addEventListener("online",syncEvents);
-let ipConsent=false;let token = "", cfg = {}, chain = Promise.resolve();
+let token = "", cfg = {}, chain = Promise.resolve();
 function initWeb(){cfg={contact:"仕途游戏研究团队"}}
 async function copyKey(){try{await navigator.clipboard.writeText(token);alert("已复制，请私下保存。")}catch{prompt("请复制撤回码",token)}}
 function privacy() {
   if ($("dialog").open) $("dialog").close();
   if (!cfg.contact) return show("研究关闭", "此站未启用数据记录。");
-  const ip='<p><label><input id="ipOpt" type="checkbox" '+(token&&ipConsent?'checked ':'')+(token?'onchange="changeIP(this.checked)"':'')+'> 允许保存完整 IP，用于分析重复参与（可选）</label></p>';
   const remove=`<details><summary>删除以前的记录</summary><p>输入以前保存的撤回码或删除码。</p><form onsubmit="event.preventDefault();forget($('oldCode').value.trim())"><input id="oldCode" maxlength="48" aria-label="撤回码" autocomplete="off" required><button>确认删除</button></form></details>`;
   if(token){
-    show("管理授权或撤回",ip+`<p>取消勾选仅停止后续 IP 收集。删除本局会同时移除已有在线决策和 IP。</p><p id="pendingCount"></p><details><summary>查看撤回码</summary><p style="overflow-wrap:anywhere;user-select:all">${token}</p><button onclick="copyKey()">复制撤回码</button></details><button onclick="forget(token)">停止并删除本局</button>`+remove);
+    show("管理授权或撤回",`<p id="pendingCount"></p><details><summary>查看撤回码</summary><p style="overflow-wrap:anywhere;user-select:all">${token}</p><button onclick="copyKey()">复制撤回码</button></details><button onclick="forget(token)">停止并删除本局</button>`+remove);
     syncLabel();return;
   }
   show("管理记录",remove);
 }
-function changeIP(allowed){
- ipConsent=allowed;
- if(!allowed)for(const event of pending.values())event.ipConsent=false;
-}
 async function agree() {
   if (!window.crypto || !window.crypto.getRandomValues || !window.fetch) return alert("当前浏览器无法连接记录服务，请换用新版浏览器。");
   if(token||agree.busy)return;
+  if(!$("band").value||!$("gender").value){$("notice").textContent="请先选择年龄段和性别。";(!$("band").value?$("band"):$("gender")).focus();return}
+  demo={age:$("band").value,gender:$("gender").value};$("band").disabled=$("gender").disabled=true;
   agree.busy=true;$("join").disabled=true;$("notice").textContent="正在连接…";
   try{
     const t=Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,"0")).join("");
     await post({token:t,consent:5});
-    token=t;ipConsent=false;
+    token=t;
     if($("dialog").open)$("dialog").close();enterGame()
   }catch(e){$("notice").textContent="无法连接记录服务，尚未开局。请稍后重试。"}
-  finally{agree.busy=false;$("join").disabled=false}
+  finally{$("band").disabled=$("gender").disabled=false;agree.busy=false;$("join").disabled=false}
 }
 async function post(data) {
   for(let attempt=0;attempt<3;attempt++){
@@ -456,13 +455,13 @@ async function post(data) {
 }
 function record(i, before, rank, news) {
   if (!token) return;
-  let d = { token, ipConsent, v: 4, ageBand:demo.age, gender:demo.gender, city: sel, q: s.q, rank:rank+2, card: slot, role: roles[rank], cityName: s.city, title: now.title, options: now.opts.map((o) => o.name), choice: now.opts[i].name, before, after: s.v.slice(), nextRank: s.r+2, result: s.end, news: news.join(" / "), advisorName: consult < 0 ? "" : voice(consult).join(" · "), shock: shock ? ["外需", "寒潮", "财税", "人才"].indexOf(shock.slice(0, 2)) : -1, advisor: consult, pick: i };
+  let d = { token, v: 4, ageBand:demo.age, gender:demo.gender, city: sel, q: s.q, rank:rank+2, card: slot, role: roles[rank], cityName: s.city, title: now.title, options: now.opts.map((o) => o.name), choice: now.opts[i].name, before, after: s.v.slice(), nextRank: s.r+2, result: s.end, news: news.join(" / "), advisorName: consult < 0 ? "" : voice(consult).join(" · "), shock: shock ? ["外需", "寒潮", "财税", "人才"].indexOf(shock.slice(0, 2)) : -1, advisor: consult, pick: i };
   pending.set(d.q,d);syncLabel();syncEvents();
 }
 async function forget(t) {
   if (!t) return;
   if (!/^[a-f0-9]{48}$/.test(t)) return alert("删除码无效");
-  const current=token===t;if (current){token="";pending.clear();ipConsent=false}
+  const current=token===t;if (current){token="";pending.clear();}
   $("dialog").close();
   await chain;
   try {
@@ -490,7 +489,7 @@ const county=[
 "城区的旧码头|货运量骤降，码头面临转型。|招募冷链企业|开放滨水步道|公开征集改造方案",
 "邻区来了一封信|一条断头路跨越两个区，接通后会增加车流。|先通货运|先通公交|联合评估噪音"];
 let demo={age:"不透露",gender:"不透露"};
-function enterGame(){if(!token)return;$("intro").hidden=true;window.scrollTo(0,0)}
+function enterGame(){if(!token||!demo.age||!demo.gender)return;$("intro").hidden=true;window.scrollTo(0,0)}
 function zoomText(b){const big=document.body.classList.toggle("large");b.textContent=big?"标准 A−":"大字 A＋";b.setAttribute("aria-pressed",big)}
 function profile(){let a=s.style;if(a.filter(x=>x===Math.max(...a)).length!==1)return "你在不同目标间寻找平衡";return ["你常为发展争取空间","你常把居民的处境放在前面","你常先争取各方支持"][a.indexOf(Math.max(...a))]}
 function poster(){
@@ -509,7 +508,7 @@ function poster(){
  const url=c.toDataURL("image/png");
  show("保存结果",'<a download="仕途手记.png" href="'+url+'">下载 PNG 图片</a><p>手机也可长按图片保存。</p><img style="width:100%" alt="职业生涯手记" src="'+url+'">')
 }
-function policy(){const content="<h3>一、适用范围</h3><p>本说明适用于《仕途》绘本版。网页版为成人研究体验。点击同意开局后逐回合上传，确认后继续。</p><h3>二、你可以选择</h3><p>不同意可关闭页面，不上传决策。开局后仍可撤回。完整 IP 另行选择。</p><h3>三、记录内容</h3><p>包括随机局次、入口、城市、角色、回合、议题、协办人、备选项、选择、事件、时间和变化前后的指标及结局。不会主动索取真实姓名、微信 ID 或通讯录。同局数据可关联，不能保证完全匿名。</p><h3>四、用途</h3><p>用于分析游戏中的选择和关卡偏好。自愿提供的 IP 仅用于考察重复参与，可能关联个人，也可能是共用网络地址。</p><h3>五、查看和披露</h3><p>仅站点所有者通过独立账号查看和导出研究库。IP 单独导出。研究记录不发布在公开仓库。托管服务会处理网络连接，依法可能需要提供相关信息。</p><h3>六、保存与安全</h3><p>GitHub Pages、Sites 与 Cloudflare 提供网络服务，处理可能跨境。新版授权的记录（包括另行同意的 IP）不自动过期，保留至撤回。旧版按原约定保留 30 天。站点所有者可将不含 IP 的决策表加密备份到 GitHub 私有仓库。导出副本不会自动同步删除。</p><p>请私下保留撤回码，勿公开发送。网络可能中断，提交不一定成功。刷新丢失游戏进度，不会撤回已发送的记录。</p><button onclick='privacy()'>管理授权或撤回</button><h3>七、你的权利</h3><p>展开「六、保存与安全」管理授权或凭撤回码删除。需要核对、更正、删除导出副本或反馈未成年人问题，请私下联系运营方。</p><h3>八、变更</h3><p>如果收集范围或用途发生实质变化，应重新征求同意。</p><h3>九、联系方式</h3><p>请通过游戏分享者私下联系运营方。不要在公开讨论区留下个人信息。</p>";show("仕途 · 隐私协议",'<p>无需登录。开局后逐回合上传决策，可随时撤回并删除在线记录。</p>'+content.replace(/<h3>(.*?)<\/h3>(.*?)(?=<h3>|$)/g,"<details><summary>$1</summary>$2</details>"))}
+function policy(){const content="<h3>一、适用范围</h3><p>本说明适用于《仕途》绘本版。网页版为成人研究体验。点击同意开局后逐回合上传，确认后继续。</p><h3>二、你可以选择</h3><p>不同意可关闭页面，不上传决策。开局后仍可撤回。</p><h3>三、记录内容</h3><p>包括年龄段、性别、随机局次、入口、城市、角色、回合、议题、协办人、备选项、选择、事件、时间和变化前后的指标及结局。不会主动索取真实姓名、微信 ID 或通讯录。同局数据可关联，不能保证完全匿名。</p><h3>四、用途</h3><p>用于分析游戏中的选择和关卡偏好。</p><h3>五、查看和披露</h3><p>仅站点所有者通过独立账号查看和导出研究库。研究记录不发布在公开仓库。托管服务会处理网络连接，依法可能需要提供相关信息。</p><h3>六、保存与安全</h3><p>GitHub Pages、Sites 与 Cloudflare 提供网络服务，处理可能跨境。新版授权的记录不自动过期，保留至撤回。旧版按原约定保留 30 天。站点所有者可将决策表加密备份到 GitHub 私有仓库。导出副本不会自动同步删除。</p><p>请私下保留撤回码，勿公开发送。网络可能中断，提交不一定成功。刷新丢失游戏进度，不会撤回已发送的记录。</p><button onclick='privacy()'>管理授权或撤回</button><h3>七、你的权利</h3><p>展开「六、保存与安全」管理授权或凭撤回码删除。需要核对、更正、删除导出副本或反馈未成年人问题，请私下联系运营方。</p><h3>八、变更</h3><p>如果收集范围或用途发生实质变化，应重新征求同意。</p><h3>九、联系方式</h3><p>请通过游戏分享者私下联系运营方。不要在公开讨论区留下个人信息。</p>";show("仕途 · 隐私协议",'<p>无需登录。开局后逐回合上传决策，可随时撤回并删除在线记录。</p>'+content.replace(/<h3>(.*?)<\/h3>(.*?)(?=<h3>|$)/g,"<details><summary>$1</summary>$2</details>"))}
 
 if(typeof getComputedStyle==="function"){const a=document.createElement("span");a.className="roleArt";document.body.append(a);$("rankSheet").src=getComputedStyle(a).backgroundImage.slice(4,-1).replace(/["']/g,"");a.remove()}
 scene();
